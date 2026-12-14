@@ -9,7 +9,7 @@ import {
   useMenuStore,
 } from "@/features/public/context/menu-store";
 import { PublicHeader } from "@/features/public/layout/header";
-import { PublicFooter } from "@/features/public/layout/PublicFooter";
+import { PublicFooter } from "@/features/public/layout/footer";
 import { CartDrawer } from "@/features/public/components/CartDrawer";
 import { buildWhatsAppUrl } from "@/features/public/utils/whatsapp";
 

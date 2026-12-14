@@ -15,11 +15,10 @@ export function HeroSection({ promoItem }: HeroSectionProps) {
 
   return (
     <section
-      className={`relative overflow-hidden ${
-        shift === "day"
+      className={`relative overflow-hidden ${shift === "day"
           ? "bg-gradient-to-b from-[#DCF0FA] via-[#EAF6FC] to-background"
           : "bg-gradient-to-b from-[#2A0E10] via-[#190B0C] to-background"
-      }`}
+        }`}
     >
       {/* Brillos atmosféricos acordes al turno */}
       <div
@@ -40,20 +39,6 @@ export function HeroSection({ promoItem }: HeroSectionProps) {
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 pt-22 pb-12 sm:px-6 sm:pt-26 sm:pb-16 lg:grid-cols-12 lg:gap-6 lg:px-8 lg:pt-28 lg:pb-20">
         {/* Columna izquierda: copy editorial + acciones */}
         <div className="lg:col-span-6">
-          <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 text-xs font-semibold text-foreground shadow-2xs">
-            <span
-              className={
-                shift === "day"
-                  ? "h-2 w-2 rounded-full bg-secondary"
-                  : "h-2 w-2 rounded-full bg-cta"
-              }
-            />
-            <span>{shiftContent.badgeText}</span>
-            <span className="text-muted-foreground">•</span>
-            <span className="text-muted-foreground">
-              {shiftContent.scheduleLabel}
-            </span>
-          </div>
 
           <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.08] tracking-tight whitespace-pre-line text-foreground sm:text-5xl lg:text-[3.4rem]">
             {shiftContent.heroTitle}{" "}
@@ -113,11 +98,10 @@ export function HeroSection({ promoItem }: HeroSectionProps) {
         {/* Columna derecha: plato protagonista integrado al fondo */}
         <div className="relative flex items-center justify-center lg:col-span-6 lg:justify-end">
           <div
-            className={`relative aspect-square w-full max-w-[440px] sm:max-w-[530px] lg:-my-8 lg:-mr-6 lg:w-[112%] lg:max-w-[620px] ${
-              shift === "day"
+            className={`relative aspect-square w-full max-w-[440px] sm:max-w-[530px] lg:-my-8 lg:-mr-6 lg:w-[112%] lg:max-w-[620px] ${shift === "day"
                 ? "[mask-image:radial-gradient(closest-side,black_76%,transparent_100%)]"
                 : "[mask-image:radial-gradient(closest-side,black_66%,transparent_100%)]"
-            }`}
+              }`}
           >
             <Image
               key={shiftContent.heroImage}
@@ -130,9 +114,8 @@ export function HeroSection({ promoItem }: HeroSectionProps) {
               fill
               priority
               sizes="(max-width: 640px) 440px, (max-width: 1024px) 530px, 620px"
-              className={`object-cover object-center transition-transform duration-500 hover:scale-[1.03] ${
-                shift === "day" ? "mix-blend-multiply" : ""
-              }`}
+              className={`object-cover object-center transition-transform duration-500 hover:scale-[1.03] ${shift === "day" ? "mix-blend-multiply" : ""
+                }`}
             />
           </div>
         </div>

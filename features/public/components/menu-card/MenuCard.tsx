@@ -24,17 +24,16 @@ export function MenuCard({
   const discountPercent =
     item.originalPrice && item.originalPrice > item.price
       ? Math.round(
-          ((item.originalPrice - item.price) / item.originalPrice) * 100
-        )
+        ((item.originalPrice - item.price) / item.originalPrice) * 100
+      )
       : null;
 
   return (
     <article
-      className={`group flex h-40 max-h-40 overflow-hidden rounded-2xl border bg-surface shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
-        isSelected
+      className={`group flex h-40 max-h-40 overflow-hidden rounded-2xl border bg-surface shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${isSelected
           ? "border-cta ring-1 ring-cta/25"
           : "border-border hover:border-secondary/60"
-      } ${className}`}
+        } ${className}`}
     >
       {/* Izquierda: Texto (ocupa todo el ancho libre) */}
       <div className="flex min-w-0 flex-1 flex-col justify-between gap-2 p-4">
@@ -60,7 +59,7 @@ export function MenuCard({
       </div>
 
       {/* Derecha: Imagen (cambia solo `w-42` para ajustar el ancho de la foto) */}
-      <div className="relative w-42 shrink-0 bg-background">
+      <div className="relative w-36 md:w-42 shrink-0 bg-background">
         <Image
           src={item.image}
           alt={item.name}

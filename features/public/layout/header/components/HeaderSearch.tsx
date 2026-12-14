@@ -1,23 +1,41 @@
 "use client";
 
-import type { FormEvent } from "react";
+import { useEffect, useRef, type FormEvent } from "react";
 import { FiSearch, FiX } from "react-icons/fi";
 import { useMenuStore } from "@/features/public/context/menu-store";
 
-export function HeaderSearch() {
+interface HeaderSearchProps {
+  className?: string;
+  autoFocus?: boolean;
+  onAfterSubmit?: () => void;
+}
+
+export function HeaderSearch({
+  className = "",
+  autoFocus = false,
+  onAfterSubmit,
+}: HeaderSearchProps) {
   const { shift, searchQuery, setSearchQuery } = useMenuStore();
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (autoFocus) {
+      inputRef.current?.focus();
+    }
+  }, [autoFocus]);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const menuSection = document.getElementById("carta");
     menuSection?.scrollIntoView({ behavior: "smooth" });
+    onAfterSubmit?.();
   };
 
   return (
     <form
       onSubmit={handleSubmit}
       role="search"
-      className="relative flex-1 max-w-md lg:max-w-lg"
+      className={`relative flex-1 ${className}`}
     >
       <FiSearch
         aria-hidden="true"
@@ -25,6 +43,7 @@ export function HeaderSearch() {
       />
 
       <input
+        ref={inputRef}
         type="search"
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}

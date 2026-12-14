@@ -27,7 +27,7 @@ export function PromoBannerSection() {
               type="button"
               onClick={() => handleSelectHighlight(highlight.categoryId)}
               /* Cambia `w-36` (ancho) y `h-36` (alto) del cuadro directamente */
-              className={`group flex h-40 w-36 flex-col items-center justify-center gap-2.5 rounded-2xl border bg-surface p-3 text-center shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm ${isActive
+              className={`group flex h-42 w-36 flex-col items-center justify-center gap-2.5 rounded-2xl border bg-surface p-3 text-center shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm ${isActive
                 ? "border-cta ring-2 ring-cta/20"
                 : "border-border hover:border-secondary/60"
                 }`}
