@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@custom-variant night (&:where([data-theme="night"], [data-theme="night"] *));
+
+/* ==========================================================================
+   Modo Día (Cevichería — Paleta Marina Fresca)
+   ========================================================================== */
+:root,
+[data-theme="day"] {
+  color-scheme: light;
+
+  /* Fondos y superficies */
+  --background: #EEF7FC;         /* Brisa marina / celeste hielo muy suave */
+  --surface: #FFFFFF;            /* Blanco puro (tarjetas) */
+
+  /* Identidad y textos */
+  --foreground: #0B2E4E;         /* Azul océano profundo (textos principales) */
+  --primary: #0B2E4E;            /* Azul océano profundo (acento institucional / footer) */
+  --primary-foreground: #FFFFFF; /* Texto sobre azul océano */
+  --secondary: #2596BE;          /* Celeste tiburón (detalles / iconos) */
+  --muted-foreground: #475569;   /* Gris pizarra (descripciones) */
+  --border: #D5E8F2;             /* Borde celeste sutil */
+
+  /* Acciones y acentos (armonía marina sin rojo) */
+  --cta: #0B2E4E;                /* Azul océano profundo (botones principales) */
+  --cta-hover: #1D82AB;          /* Celeste tiburón profundo (hover botones) */
+  --cta-foreground: #FFFFFF;     /* Texto en botones CTA */
+  --accent: #F59E0B;             /* Amarillo dorado (ofertas / estrellas) */
+  --accent-foreground: #0B2E4E;  /* Texto sobre acentos */
+}
+
+/* ==========================================================================
+   Modo Noche (Fast Food — Oscuro + Rojo Intenso del Logo)
+   ========================================================================== */
+[data-theme="night"] {
+  color-scheme: dark;
+
+  /* Fondos y superficies */
+  --background: #111111;         /* Negro carbón */
+  --surface: #1C1C1E;            /* Superficies / tarjetas oscuras */
+
+  /* Identidad y textos */
+  --foreground: #F9FAFB;         /* Blanco humo (texto principal de alto contraste) */
+  --primary: #121212;            /* Negro intenso (footer / superficies oscuras) */
+  --primary-foreground: #F9FAFB; /* Texto sobre superficies oscuras */
+  --secondary: #27272A;          /* Gris carbón (detalles / etiquetas) */
+  --muted-foreground: #A1A1AA;   /* Gris claro para descripciones sobre fondo oscuro */
+  --border: #27272A;             /* Gris carbón (bordes) */
+
+  /* Acciones y acentos */
+  --cta: #D32F2F;                /* Rojo intenso del logo (botones principales) */
+  --cta-hover: #991B1B;          /* Rojo sangre oscuro (hover botones) */
+  --cta-foreground: #FFFFFF;     /* Texto en botones CTA */
+  --accent: #F59E0B;             /* Amarillo cheddar / dorado (ofertas / combos) */
+  --accent-foreground: #121212;  /* Texto sobre acentos */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-cta-foreground: var(--cta-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-display: var(--font-montserrat), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}

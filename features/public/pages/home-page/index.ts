@@ -1,0 +1,1 @@
+export { DigitalMenuPage } from "./DigitalMenuPage";
