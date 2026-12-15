@@ -2,33 +2,27 @@
 
 import { useEffect } from "react";
 import Image from "next/image";
+import type { IconType } from "react-icons";
 import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa6";
-import { FiClock, FiMapPin, FiX } from "react-icons/fi";
-import { RESTAURANT_CONFIG } from "@/features/public/data/menu-data";
-import { useMenuStore } from "@/features/public/context/menu-store";
+import { FiClock, FiExternalLink, FiMapPin, FiX } from "react-icons/fi";
+import {
+  DELIVERY_APP_CHANNELS,
+  SITE_CONTACT,
+  SOCIAL_CHANNELS,
+} from "@/data";
+import { useMenuStore } from "@/features/public/store";
+import type { SocialPlatform } from "@/types";
 
 interface HeaderMobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const SOCIAL_LINKS = [
-  {
-    name: "Instagram",
-    href: RESTAURANT_CONFIG.socials.instagram,
-    Icon: FaInstagram,
-  },
-  {
-    name: "TikTok",
-    href: RESTAURANT_CONFIG.socials.tiktok,
-    Icon: FaTiktok,
-  },
-  {
-    name: "Facebook",
-    href: RESTAURANT_CONFIG.socials.facebook,
-    Icon: FaFacebookF,
-  },
-] as const;
+const SOCIAL_ICONS: Record<SocialPlatform, IconType> = {
+  instagram: FaInstagram,
+  tiktok: FaTiktok,
+  facebook: FaFacebookF,
+};
 
 export function HeaderMobileMenu({ isOpen, onClose }: HeaderMobileMenuProps) {
   const { shift, shiftContent, setShift, activeCategory, setActiveCategory } =
@@ -163,6 +157,28 @@ export function HeaderMobileMenu({ isOpen, onClose }: HeaderMobileMenuProps) {
             </div>
           </div>
 
+          {/* Apps de delivery (Rappi y PedidosYa) */}
+          <div>
+            <p className="font-display text-xs font-bold tracking-wider text-muted-foreground uppercase">
+              También pídenos en
+            </p>
+            <div className="mt-2.5 grid grid-cols-2 gap-2">
+              {DELIVERY_APP_CHANNELS.map((app) => (
+                <a
+                  key={app.id}
+                  href={app.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold text-white shadow-2xs transition-opacity hover:opacity-90"
+                  style={{ backgroundColor: app.brandColor }}
+                >
+                  <span>{app.name}</span>
+                  <FiExternalLink aria-hidden="true" className="h-3 w-3" />
+                </a>
+              ))}
+            </div>
+          </div>
+
           {/* Horario y ubicación */}
           <div className="space-y-2 rounded-xl border border-border bg-background p-3.5 text-xs text-muted-foreground">
             <p className="flex items-center gap-2">
@@ -171,7 +187,7 @@ export function HeaderMobileMenu({ isOpen, onClose }: HeaderMobileMenuProps) {
             </p>
             <p className="flex items-center gap-2">
               <FiMapPin className="h-3.5 w-3.5 shrink-0 text-accent" />
-              <span>{RESTAURANT_CONFIG.address}</span>
+              <span>{SITE_CONTACT.address}</span>
             </p>
           </div>
         </div>
@@ -179,18 +195,21 @@ export function HeaderMobileMenu({ isOpen, onClose }: HeaderMobileMenuProps) {
         {/* Redes sociales al pie del drawer */}
         <div className="border-t border-border px-4 py-3.5">
           <div className="flex items-center justify-center gap-3">
-            {SOCIAL_LINKS.map(({ name, href, Icon }) => (
-              <a
-                key={name}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={name}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:border-cta hover:text-cta"
-              >
-                <Icon aria-hidden="true" className="h-4 w-4" />
-              </a>
-            ))}
+            {SOCIAL_CHANNELS.map((channel) => {
+              const Icon = SOCIAL_ICONS[channel.id];
+              return (
+                <a
+                  key={channel.id}
+                  href={channel.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={channel.name}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:border-cta hover:text-cta"
+                >
+                  <Icon aria-hidden="true" className="h-4 w-4" />
+                </a>
+              );
+            })}
           </div>
         </div>
       </aside>

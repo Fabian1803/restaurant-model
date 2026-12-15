@@ -4,6 +4,34 @@ export type DeliveryMethod = "delivery" | "pickup" | "table";
 
 export type PaymentMethod = "yape_plin" | "cash" | "card";
 
+export type OptionSelectionType = "single" | "multiple" | "quantity";
+
+export interface MenuOptionItem {
+  id: string;
+  label: string;
+  price?: number;
+}
+
+export interface MenuOptionGroup {
+  id: string;
+  title: string;
+  subtitle?: string;
+  required: boolean;
+  type: OptionSelectionType;
+  minSelect?: number;
+  maxSelect?: number;
+  options: MenuOptionItem[];
+}
+
+export interface SelectedOptionSummary {
+  groupId: string;
+  groupTitle: string;
+  optionId: string;
+  optionLabel: string;
+  quantity: number;
+  unitPrice: number;
+}
+
 export interface MenuCategory {
   id: string;
   label: string;
@@ -12,6 +40,7 @@ export interface MenuCategory {
 
 export interface MenuItem {
   id: string;
+  slug: string;
   shift: ShiftMode;
   categoryId: string;
   name: string;
@@ -23,6 +52,7 @@ export interface MenuItem {
   serves?: string;
   accentIcon: string;
   image: string;
+  optionGroups?: MenuOptionGroup[];
 }
 
 export interface PromoHighlight {
@@ -34,8 +64,12 @@ export interface PromoHighlight {
 }
 
 export interface CartItem {
+  cartEntryId: string;
   item: MenuItem;
   quantity: number;
+  unitPrice: number;
+  selectedOptions: SelectedOptionSummary[];
+  specialInstructions?: string;
 }
 
 export interface ShiftContent {

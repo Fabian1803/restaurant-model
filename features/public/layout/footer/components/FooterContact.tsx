@@ -1,18 +1,10 @@
 "use client";
 
 import { FaWhatsapp } from "react-icons/fa6";
-import { FiMapPin, FiPhone } from "react-icons/fi";
-import { RESTAURANT_CONFIG } from "@/features/public/data/menu-data";
-import { useMenuStore } from "@/features/public/context/menu-store";
+import { FiExternalLink, FiMapPin, FiPhone } from "react-icons/fi";
+import { DELIVERY_APP_CHANNELS, SITE_CONTACT } from "@/data";
+import { useMenuStore } from "@/features/public/store";
 import { buildWhatsAppUrl } from "@/features/public/utils/whatsapp";
-
-function formatDisplayPhone(rawNumber: string): string {
-  const digits = rawNumber.replace(/\D/g, "");
-  if (digits.startsWith("51") && digits.length === 11) {
-    return `+51 ${digits.slice(2, 5)} ${digits.slice(5, 8)} ${digits.slice(8)}`;
-  }
-  return `+${digits}`;
-}
 
 export function FooterContact() {
   const { shiftContent } = useMenuStore();
@@ -33,7 +25,7 @@ export function FooterContact() {
             aria-hidden="true"
             className="mt-0.5 h-4 w-4 shrink-0 text-accent"
           />
-          <span>{RESTAURANT_CONFIG.address}</span>
+          <span>{SITE_CONTACT.address}</span>
         </li>
 
         <li className="flex items-center gap-2.5">
@@ -41,10 +33,11 @@ export function FooterContact() {
             aria-hidden="true"
             className="h-4 w-4 shrink-0 text-accent"
           />
-          <span>{formatDisplayPhone(RESTAURANT_CONFIG.whatsappNumber)}</span>
+          <span>{SITE_CONTACT.whatsapp.displayNumber}</span>
         </li>
       </ul>
 
+      {/* Atención por WhatsApp */}
       <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
         <p className="text-xs leading-relaxed text-primary-foreground/75">
           ¿Tienes dudas o deseas hacer un pedido especial para grupo? Escríbenos
@@ -59,6 +52,28 @@ export function FooterContact() {
           <FaWhatsapp aria-hidden="true" className="h-4 w-4" />
           <span>Atención por WhatsApp</span>
         </a>
+      </div>
+
+      {/* Plataformas de delivery: Rappi y PedidosYa */}
+      <div className="mt-4">
+        <p className="text-[11px] font-semibold tracking-wide text-primary-foreground/60 uppercase">
+          También pídenos en
+        </p>
+        <div className="mt-2 grid grid-cols-2 gap-2">
+          {DELIVERY_APP_CHANNELS.map((app) => (
+            <a
+              key={app.id}
+              href={app.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold text-white shadow-xs transition-opacity hover:opacity-90"
+              style={{ backgroundColor: app.brandColor }}
+            >
+              <span>{app.name}</span>
+              <FiExternalLink aria-hidden="true" className="h-3 w-3" />
+            </a>
+          ))}
+        </div>
       </div>
     </div>
   );

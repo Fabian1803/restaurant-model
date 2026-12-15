@@ -1,3 +1,4 @@
+import { SITE_CONTACT } from "@/data";
 import { RESTAURANT_CONFIG, SHIFT_DATA } from "@/features/public/data/menu-data";
 import type {
   CartItem,
@@ -44,10 +45,23 @@ export function buildWhatsAppOrderMessage(
 
   let total = 0;
 
-  for (const { item, quantity } of cartItems) {
-    const subtotal = item.price * quantity;
+  for (const entry of cartItems) {
+    const subtotal = entry.unitPrice * entry.quantity;
     total += subtotal;
-    lines.push(`• ${quantity}x ${item.name} — ${formatPrice(subtotal)}`);
+    lines.push(`• ${entry.quantity}x ${entry.item.name} — ${formatPrice(subtotal)}`);
+
+    if (entry.selectedOptions.length > 0) {
+      for (const opt of entry.selectedOptions) {
+        const qtyPrefix = opt.quantity > 1 ? `${opt.quantity}x ` : "";
+        const priceSuffix =
+          opt.unitPrice > 0 ? ` (+${formatPrice(opt.unitPrice * opt.quantity)})` : "";
+        lines.push(`   ◦ ${opt.groupTitle}: ${qtyPrefix}${opt.optionLabel}${priceSuffix}`);
+      }
+    }
+
+    if (entry.specialInstructions) {
+      lines.push(`   ◦ Nota: ${entry.specialInstructions}`);
+    }
   }
 
   lines.push(`────────────────────`);
@@ -83,6 +97,6 @@ export function buildWhatsAppOrderMessage(
 }
 
 export function buildWhatsAppUrl(message: string): string {
-  const cleanNumber = RESTAURANT_CONFIG.whatsappNumber.replace(/\D/g, "");
+  const cleanNumber = SITE_CONTACT.whatsapp.number.replace(/\D/g, "");
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
 }

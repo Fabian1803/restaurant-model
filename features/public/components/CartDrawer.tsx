@@ -35,15 +35,19 @@ const PAYMENT_OPTIONS: { value: PaymentMethod; label: string }[] = [
   { value: "card", label: "Tarjeta" },
 ];
 
-export function CartDrawer() {
+export function CartDrawer({
+  hideFloatingBar = false,
+}: {
+  hideFloatingBar?: boolean;
+}) {
   const {
     shift,
     cartItems,
     totalItems,
     subtotal,
-    addItem,
-    decrementItem,
-    removeItem,
+    incrementEntry,
+    decrementEntry,
+    removeEntry,
     clearCart,
     isCartOpen,
     openCart,
@@ -90,7 +94,7 @@ export function CartDrawer() {
   return (
     <>
       {/* Barra flotante inferior cuando hay productos en el pedido */}
-      {totalItems > 0 && !isCartOpen && (
+      {totalItems > 0 && !isCartOpen && !hideFloatingBar && (
         <div className="fixed right-22 bottom-5 left-4 z-40 sm:right-auto sm:bottom-6 sm:left-1/2 sm:w-full sm:max-w-md sm:-translate-x-1/2">
           <button
             type="button"
@@ -185,35 +189,62 @@ export function CartDrawer() {
                     </div>
 
                     <ul className="space-y-2.5">
-                      {cartItems.map(({ item, quantity }) => (
+                      {cartItems.map((entry) => (
                         <li
-                          key={item.id}
+                          key={entry.cartEntryId}
                           className="flex items-start justify-between gap-3 rounded-xl border border-border bg-background p-3"
                         >
                           <div className="min-w-0 flex-1">
                             <p className="truncate text-sm font-semibold">
-                              {item.name}
+                              {entry.item.name}
                             </p>
                             <p className="mt-0.5 text-xs text-muted-foreground">
-                              {formatPrice(item.price)} c/u · Subtotal:{" "}
+                              {formatPrice(entry.unitPrice)} c/u · Subtotal:{" "}
                               <span className="font-semibold text-foreground">
-                                {formatPrice(item.price * quantity)}
+                                {formatPrice(entry.unitPrice * entry.quantity)}
                               </span>
                             </p>
+
+                            {entry.selectedOptions.length > 0 && (
+                              <ul className="mt-1.5 space-y-0.5 text-[11px] text-muted-foreground">
+                                {entry.selectedOptions.map((opt) => (
+                                  <li
+                                    key={`${opt.groupId}-${opt.optionId}`}
+                                    className="truncate"
+                                  >
+                                    •{" "}
+                                    {opt.quantity > 1
+                                      ? `${opt.quantity}x `
+                                      : ""}
+                                    {opt.optionLabel}
+                                    {opt.unitPrice > 0 &&
+                                      ` (+${formatPrice(opt.unitPrice * opt.quantity)})`}
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+
+                            {entry.specialInstructions && (
+                              <p className="mt-1 text-[11px] italic text-muted-foreground">
+                                Nota: {entry.specialInstructions}
+                              </p>
+                            )}
                           </div>
 
                           <div className="flex items-center gap-1.5">
                             <QuantityControl
                               variant="inline"
-                              quantity={quantity}
-                              itemName={item.name}
-                              onAdd={() => addItem(item)}
-                              onDecrement={() => decrementItem(item.id)}
+                              quantity={entry.quantity}
+                              itemName={entry.item.name}
+                              onAdd={() => incrementEntry(entry.cartEntryId)}
+                              onDecrement={() =>
+                                decrementEntry(entry.cartEntryId)
+                              }
                             />
                             <button
                               type="button"
-                              onClick={() => removeItem(item.id)}
-                              aria-label={`Eliminar ${item.name}`}
+                              onClick={() => removeEntry(entry.cartEntryId)}
+                              aria-label={`Eliminar ${entry.item.name}`}
                               className="ml-1 rounded-md p-1 text-muted-foreground transition-colors hover:text-cta"
                             >
                               <FiTrash2 className="h-4 w-4" />

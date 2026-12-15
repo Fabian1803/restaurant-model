@@ -1,13 +1,12 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { ShiftFloatingButton } from "@/components/shift-switcher";
 import { WhatsAppFloatingButton } from "@/components/whatsapp-button";
 import { SHIFT_DATA } from "@/features/public/data/menu-data";
-import {
-  MenuStoreProvider,
-  useMenuStore,
-} from "@/features/public/context/menu-store";
+import { MenuStoreProvider } from "@/features/public/context/menu-store";
+import { useMenuStore } from "@/features/public/store";
 import { PublicHeader } from "@/features/public/layout/header";
 import { PublicFooter } from "@/features/public/layout/footer";
 import { CartDrawer } from "@/features/public/components/CartDrawer";
@@ -39,14 +38,17 @@ function PublicFloatingActions() {
 }
 
 export function PublicShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const isProductDetailRoute = pathname.startsWith("/plato/");
+
   return (
     <MenuStoreProvider>
       <div className="flex min-h-screen flex-col bg-background text-foreground transition-colors duration-200">
-        <PublicHeader />
+        {!isProductDetailRoute && <PublicHeader />}
         <main className="flex-1">{children}</main>
-        <PublicFooter />
-        <PublicFloatingActions />
-        <CartDrawer />
+        {!isProductDetailRoute && <PublicFooter />}
+        {!isProductDetailRoute && <PublicFloatingActions />}
+        <CartDrawer hideFloatingBar={isProductDetailRoute} />
       </div>
     </MenuStoreProvider>
   );
