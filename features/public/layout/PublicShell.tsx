@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { ShiftFloatingButton } from "@/components/shift-switcher";
 import { WhatsAppFloatingButton } from "@/components/whatsapp-button";
@@ -11,6 +11,10 @@ import { PublicHeader } from "@/features/public/layout/header";
 import { PublicFooter } from "@/features/public/layout/footer";
 import { CartDrawer } from "@/features/public/components/cart-drawer";
 import { buildWhatsAppUrl } from "@/features/public/utils/whatsapp";
+
+function isStandalonePathname(pathname: string): boolean {
+  return pathname.startsWith("/plato/") || pathname.startsWith("/ticket/");
+}
 
 function PublicFloatingActions() {
   const { shift, shiftContent, toggleShift, isCartOpen } = useMenuStore();
@@ -37,19 +41,36 @@ function PublicFloatingActions() {
   );
 }
 
-export function PublicShell({ children }: { children: ReactNode }) {
+function PublicHeaderGate() {
   const pathname = usePathname();
-  const isStandaloneRoute =
-    pathname.startsWith("/plato/") || pathname.startsWith("/ticket/");
+  if (isStandalonePathname(pathname)) return null;
+  return <PublicHeader />;
+}
 
+function PublicFooterAndCartGate() {
+  const pathname = usePathname();
+  const isStandalone = isStandalonePathname(pathname);
+
+  return (
+    <>
+      {!isStandalone && <PublicFooter />}
+      {!isStandalone && <PublicFloatingActions />}
+      <CartDrawer hideFloatingBar={isStandalone} />
+    </>
+  );
+}
+
+export function PublicShell({ children }: { children: ReactNode }) {
   return (
     <MenuStoreProvider>
       <div className="flex min-h-screen flex-col bg-background text-foreground transition-colors duration-200">
-        {!isStandaloneRoute && <PublicHeader />}
+        <Suspense fallback={null}>
+          <PublicHeaderGate />
+        </Suspense>
         <main className="flex-1">{children}</main>
-        {!isStandaloneRoute && <PublicFooter />}
-        {!isStandaloneRoute && <PublicFloatingActions />}
-        <CartDrawer hideFloatingBar={isStandaloneRoute} />
+        <Suspense fallback={null}>
+          <PublicFooterAndCartGate />
+        </Suspense>
       </div>
     </MenuStoreProvider>
   );
