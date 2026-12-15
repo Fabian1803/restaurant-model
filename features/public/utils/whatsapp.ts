@@ -24,6 +24,10 @@ export function formatPrice(amount: number): string {
   return `${RESTAURANT_CONFIG.currencySymbol} ${amount.toFixed(2)}`;
 }
 
+export function buildGoogleMapsLink(lat: number, lng: number): string {
+  return `https://maps.google.com/?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
+}
+
 export function buildWhatsAppOrderMessage(
   shift: ShiftMode,
   cartItems: CartItem[],
@@ -48,14 +52,20 @@ export function buildWhatsAppOrderMessage(
   for (const entry of cartItems) {
     const subtotal = entry.unitPrice * entry.quantity;
     total += subtotal;
-    lines.push(`• ${entry.quantity}x ${entry.item.name} — ${formatPrice(subtotal)}`);
+    lines.push(
+      `• ${entry.quantity}x ${entry.item.name} — ${formatPrice(subtotal)}`
+    );
 
     if (entry.selectedOptions.length > 0) {
       for (const opt of entry.selectedOptions) {
         const qtyPrefix = opt.quantity > 1 ? `${opt.quantity}x ` : "";
         const priceSuffix =
-          opt.unitPrice > 0 ? ` (+${formatPrice(opt.unitPrice * opt.quantity)})` : "";
-        lines.push(`   ◦ ${opt.groupTitle}: ${qtyPrefix}${opt.optionLabel}${priceSuffix}`);
+          opt.unitPrice > 0
+            ? ` (+${formatPrice(opt.unitPrice * opt.quantity)})`
+            : "";
+        lines.push(
+          `   ◦ ${opt.groupTitle}: ${qtyPrefix}${opt.optionLabel}${priceSuffix}`
+        );
       }
     }
 
@@ -75,8 +85,17 @@ export function buildWhatsAppOrderMessage(
 
   lines.push(`• Modalidad: ${DELIVERY_LABELS[details.deliveryMethod]}`);
 
-  if (details.deliveryMethod === "delivery" && details.addressOrTable.trim()) {
-    lines.push(`• Dirección: ${details.addressOrTable.trim()}`);
+  if (details.deliveryMethod === "delivery") {
+    const addressText =
+      details.addressOrTable.trim() || details.location?.address || "";
+    if (addressText) {
+      lines.push(`• Dirección: ${addressText}`);
+    }
+    if (details.location) {
+      lines.push(
+        `• Ubicación GPS: ${buildGoogleMapsLink(details.location.lat, details.location.lng)}`
+      );
+    }
   } else if (
     details.deliveryMethod === "table" &&
     details.addressOrTable.trim()
@@ -85,11 +104,6 @@ export function buildWhatsAppOrderMessage(
   }
 
   lines.push(`• Pago: ${PAYMENT_LABELS[details.paymentMethod]}`);
-
-  if (details.notes.trim()) {
-    lines.push(`• Notas: ${details.notes.trim()}`);
-  }
-
   lines.push(``);
   lines.push(`¡Muchas gracias!`);
 

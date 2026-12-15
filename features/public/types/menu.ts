@@ -95,10 +95,16 @@ export interface ShiftContent {
   items: MenuItem[];
 }
 
+export interface CustomerLocation {
+  lat: number;
+  lng: number;
+  address: string;
+}
+
 export interface OrderCustomerDetails {
   customerName: string;
   deliveryMethod: DeliveryMethod;
   addressOrTable: string;
   paymentMethod: PaymentMethod;
-  notes: string;
+  location?: CustomerLocation | null;
 }

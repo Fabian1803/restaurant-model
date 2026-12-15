@@ -9,7 +9,7 @@ import { MenuStoreProvider } from "@/features/public/context/menu-store";
 import { useMenuStore } from "@/features/public/store";
 import { PublicHeader } from "@/features/public/layout/header";
 import { PublicFooter } from "@/features/public/layout/footer";
-import { CartDrawer } from "@/features/public/components/CartDrawer";
+import { CartDrawer } from "@/features/public/components/cart-drawer";
 import { buildWhatsAppUrl } from "@/features/public/utils/whatsapp";
 
 function PublicFloatingActions() {
