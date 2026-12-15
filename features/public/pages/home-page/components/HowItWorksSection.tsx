@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Div, H2, P } from "@/components/motion";
 
 const STEPS = [
   {
@@ -9,8 +10,8 @@ const STEPS = [
   },
   {
     number: "2",
-    title: "Indica entrega o mesa",
-    desc: "Escoge delivery, recojo en local o tu número de mesa.",
+    title: "Indica entrega o recojo",
+    desc: "Escoge delivery con mapa GPS o para llevar en el local.",
     image: "/images/icons/step-02.webp",
   },
   {
@@ -27,12 +28,12 @@ export function HowItWorksSection() {
       <div className="py-4 sm:py-8">
         {/* Encabezado directo */}
         <div className="mx-auto max-w-xl text-center">
-          <h2 className="font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+          <H2 className="font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
             ¿Cómo hacer tu pedido?
-          </h2>
-          <p className="mt-2 text-sm text-muted-foreground sm:text-base">
+          </H2>
+          <P delay={0.08} className="mt-2 text-sm text-muted-foreground sm:text-base">
             Rápido, directo y sin comisiones en 3 simples pasos.
-          </p>
+          </P>
         </div>
 
         {/* Flujo con línea curva (escritorio) y timeline vertical centrado (móvil) */}
@@ -43,9 +44,8 @@ export function HowItWorksSection() {
             viewBox="0 0 1000 120"
             fill="none"
             preserveAspectRatio="none"
-            className="pointer-events-none absolute top-4 left-0 hidden h-28 w-full text-secondary/85 night:text-white/85 md:block"
+            className="pointer-events-none absolute top-4 left-0 hidden h-28 w-full text-secondary/45 night:text-cta/55 md:block"
           >
-            {/* Curva en S conectando Paso 1 -> Paso 2 -> Paso 3 */}
             <path
               d="M 166 64 C 285 6, 385 6, 500 64 C 615 122, 715 122, 834 64"
               stroke="currentColor"
@@ -53,9 +53,8 @@ export function HowItWorksSection() {
               strokeDasharray="8 8"
               strokeLinecap="round"
             />
-            {/* Flechas triangulares rellenas centradas exactamente sobre la curva */}
             <polygon points="324,13 345,20.5 324,28" fill="currentColor" />
-            <polygon points="661,100 682,107.5 661,115" fill="currentColor" />
+            <polygon points="655,100 676,107.5 655,115" fill="currentColor" />
           </svg>
 
           {/* Línea vertical punteada conectando las imágenes en móvil */}
@@ -65,9 +64,12 @@ export function HowItWorksSection() {
           />
 
           <div className="relative z-10 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-8">
-            {STEPS.map(({ number, title, desc, image }) => (
-              <div
+            {STEPS.map(({ number, title, desc, image }, index) => (
+              <Div
                 key={number}
+                preset="fade-up"
+                delay={index * 0.12}
+                duration={0.45}
                 className="group relative flex items-center gap-4 text-left md:flex-col md:items-center md:gap-0 md:text-center"
               >
                 {/* Imagen a la izquierda en móvil / arriba en escritorio */}
@@ -93,7 +95,7 @@ export function HowItWorksSection() {
                     {desc}
                   </p>
                 </div>
-              </div>
+              </Div>
             ))}
           </div>
         </div>

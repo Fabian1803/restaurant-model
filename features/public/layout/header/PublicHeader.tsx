@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { FiMenu, FiSearch, FiX } from "react-icons/fi";
 import { useMenuStore } from "@/features/public/context/menu-store";
 import {
@@ -91,15 +92,25 @@ export function PublicHeader() {
         </div>
 
         {/* Buscador desplegable debajo del header en móvil */}
-        {isMobileSearchOpen && (
-          <div className="border-t border-border/60 px-4 py-3 sm:px-6 md:hidden">
-            <HeaderSearch
-              autoFocus
-              className="w-full"
-              onAfterSubmit={() => setIsMobileSearchOpen(false)}
-            />
-          </div>
-        )}
+        <AnimatePresence>
+          {isMobileSearchOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden border-t border-border/60 md:hidden"
+            >
+              <div className="px-4 py-3 sm:px-6">
+                <HeaderSearch
+                  autoFocus
+                  className="w-full"
+                  onAfterSubmit={() => setIsMobileSearchOpen(false)}
+                />
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
 
       <HeaderMobileMenu

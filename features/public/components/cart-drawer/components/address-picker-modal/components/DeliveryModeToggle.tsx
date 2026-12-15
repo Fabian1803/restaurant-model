@@ -13,31 +13,37 @@ export function DeliveryModeToggle({
   onChange,
 }: DeliveryModeToggleProps) {
   return (
-    <div className="grid grid-cols-2 gap-2 rounded-2xl border border-border bg-background p-1">
+    <div className="grid grid-cols-2 border-b border-border">
       <button
         type="button"
         onClick={() => onChange("delivery")}
-        className={`flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-bold transition-all ${
+        className={`relative flex items-center justify-center gap-2 pb-3 text-sm font-semibold transition-colors ${
           mode === "delivery"
-            ? "bg-cta text-cta-foreground shadow-xs"
+            ? "text-foreground"
             : "text-muted-foreground hover:text-foreground"
         }`}
       >
         <FiTruck aria-hidden="true" className="h-4 w-4" />
         <span>Delivery</span>
+        {mode === "delivery" && (
+          <span className="absolute right-0 bottom-0 left-0 h-0.5 bg-cta" />
+        )}
       </button>
 
       <button
         type="button"
         onClick={() => onChange("pickup")}
-        className={`flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-bold transition-all ${
+        className={`relative flex items-center justify-center gap-2 pb-3 text-sm font-semibold transition-colors ${
           mode === "pickup"
-            ? "bg-cta text-cta-foreground shadow-xs"
+            ? "text-foreground"
             : "text-muted-foreground hover:text-foreground"
         }`}
       >
         <FiShoppingBag aria-hidden="true" className="h-4 w-4" />
         <span>Para llevar</span>
+        {mode === "pickup" && (
+          <span className="absolute right-0 bottom-0 left-0 h-0.5 bg-cta" />
+        )}
       </button>
     </div>
   );

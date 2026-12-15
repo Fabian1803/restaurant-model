@@ -1,6 +1,6 @@
 "use client";
 
-import { FiHome, FiMapPin } from "react-icons/fi";
+import { FiMapPin } from "react-icons/fi";
 import type {
   CustomerLocation,
   DeliveryMethod,
@@ -32,70 +32,59 @@ export function ConfirmStep({
   onClose,
 }: ConfirmStepProps) {
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
+      {/* 1. Delivery | Para llevar */}
       <DeliveryModeToggle mode={mode} onChange={onChangeMode} />
 
+      {/* 2. Mapa */}
       {location && (
         <InteractiveLocationMap
           lat={location.lat}
           lng={location.lng}
           interactive={false}
-          heightClassName="h-40"
+          heightClassName="h-44"
         />
       )}
 
-      <div className="flex items-start gap-2.5 rounded-xl border border-border bg-background p-3.5">
+      {/* 3. Dirección escrita sin cajas pesadas */}
+      <div className="flex items-start gap-2.5 pt-1">
         <FiMapPin
           aria-hidden="true"
           className="mt-0.5 h-4 w-4 shrink-0 text-cta"
         />
-        <div className="min-w-0">
-          <p className="text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
-            Dirección seleccionada
-          </p>
-          <p className="mt-0.5 text-sm font-bold text-foreground">
-            {address.trim() || location?.address || "Ubicación GPS"}
-          </p>
-        </div>
+        <p className="text-sm font-semibold leading-snug text-foreground">
+          {address.trim() || location?.address || "Ubicación GPS"}
+        </p>
       </div>
 
+      {/* 4. Input limpio de detalle de entrega */}
       <div>
-        <label
-          htmlFor="delivery-detail-input"
-          className="mb-1.5 block text-xs font-semibold text-muted-foreground"
-        >
-          Detalle de entrega (opcional)
-        </label>
-        <div className="relative">
-          <FiHome
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-          />
-          <input
-            id="delivery-detail-input"
-            type="text"
-            value={deliveryDetail}
-            onChange={(e) => onChangeDetail(e.target.value)}
-            placeholder="Ej. Dpto 402, casa portón negro, piso 2..."
-            className="h-11 w-full rounded-xl border border-border bg-background pr-3.5 pl-10 text-sm text-foreground placeholder:text-muted-foreground/75 focus:border-cta focus:outline-none"
-          />
-        </div>
+        <input
+          id="delivery-detail-input"
+          type="text"
+          aria-label="Detalle de entrega"
+          value={deliveryDetail}
+          onChange={(e) => onChangeDetail(e.target.value)}
+          placeholder="Detalle de entrega (dpto, casa, piso, referencia...)"
+          className="h-11 w-full border-b border-border bg-transparent text-sm text-foreground placeholder:text-muted-foreground/75 transition-colors focus:border-cta focus:outline-none"
+        />
       </div>
 
-      <div className="space-y-2 pt-1">
+      {/* 5. Acciones: Usar dirección + Cambiar dirección + Cerrar (solo texto) */}
+      <div className="space-y-3 pt-2">
         <button
           type="button"
           onClick={onUseAddress}
-          className="flex h-12 w-full items-center justify-center rounded-xl bg-cta px-4 text-sm font-bold text-cta-foreground shadow-sm transition-colors hover:bg-cta-hover"
+          className="flex h-11 w-full items-center justify-center rounded-xl bg-cta px-4 text-sm font-semibold text-cta-foreground transition-colors hover:bg-cta-hover"
         >
           Usar dirección
         </button>
 
-        <div className="grid grid-cols-2 gap-2">
+        <div className="flex flex-col items-center gap-2 pt-1">
           <button
             type="button"
             onClick={onChangeAddressStep}
-            className="flex h-10 items-center justify-center rounded-xl border border-border bg-background px-3 text-xs font-bold text-foreground transition-colors hover:border-cta"
+            className="text-sm font-semibold text-foreground underline decoration-foreground/50 underline-offset-4 transition-colors hover:text-cta hover:decoration-cta"
           >
             Cambiar dirección
           </button>
@@ -103,7 +92,7 @@ export function ConfirmStep({
           <button
             type="button"
             onClick={onClose}
-            className="flex h-10 items-center justify-center rounded-xl border border-border bg-background px-3 text-xs font-bold text-muted-foreground transition-colors hover:text-foreground"
+            className="pt-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             Cerrar
           </button>

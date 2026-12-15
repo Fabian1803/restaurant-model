@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Image from "next/image";
+import { AnimatePresence, motion } from "motion/react";
 import type { IconType } from "react-icons";
 import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa6";
 import { FiClock, FiExternalLink, FiMapPin, FiX } from "react-icons/fi";
@@ -43,8 +44,6 @@ export function HeaderMobileMenu({ isOpen, onClose }: HeaderMobileMenuProps) {
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
-
   const handleSelectCategory = (categoryId: string) => {
     setActiveCategory(categoryId);
     onClose();
@@ -53,20 +52,32 @@ export function HeaderMobileMenu({ isOpen, onClose }: HeaderMobileMenuProps) {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex md:hidden"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Menú de navegación"
-    >
-      {/* Backdrop */}
-      <div
-        onClick={onClose}
-        className="fixed inset-0 bg-black/55 backdrop-blur-xs"
-      />
+    <AnimatePresence>
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-50 flex md:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menú de navegación"
+        >
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            onClick={onClose}
+            className="fixed inset-0 bg-black/40"
+          />
 
-      {/* Drawer lateral izquierdo */}
-      <aside className="relative z-10 flex h-full w-[82%] max-w-xs flex-col bg-surface text-foreground shadow-2xl">
+          {/* Drawer lateral izquierdo deslizable */}
+          <motion.aside
+            initial={{ x: "-100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "-100%" }}
+            transition={{ type: "spring", stiffness: 360, damping: 36 }}
+            className="relative z-10 flex h-full w-[82%] max-w-xs flex-col bg-surface text-foreground shadow-2xl"
+          >
         {/* Encabezado con logo y botón cerrar */}
         <div className="flex items-center justify-between border-b border-border px-4 py-3.5">
           <Image
@@ -212,7 +223,9 @@ export function HeaderMobileMenu({ isOpen, onClose }: HeaderMobileMenuProps) {
             })}
           </div>
         </div>
-      </aside>
-    </div>
+          </motion.aside>
+        </div>
+      )}
+    </AnimatePresence>
   );
 }

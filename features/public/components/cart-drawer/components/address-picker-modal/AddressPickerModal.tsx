@@ -1,10 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
+import { motion, useDragControls, type PanInfo } from "motion/react";
 import { FiX } from "react-icons/fi";
 import type { OrderCustomerDetails } from "@/features/public/types/menu";
 import { ChooseStep, ConfirmStep, MapStep } from "./components";
-import { useAddressPicker, type AddressPickerStep } from "./hooks/useAddressPicker";
+import {
+  useAddressPicker,
+  type AddressPickerStep,
+} from "./hooks/useAddressPicker";
 
 interface AddressPickerModalProps {
   initialDetails: OrderCustomerDetails;
@@ -14,8 +18,8 @@ interface AddressPickerModalProps {
 
 const STEP_TITLES: Record<AddressPickerStep, string> = {
   choose: "¿Cómo quieres tu pedido?",
-  map: "Ajusta tu ubicación",
-  confirm: "Detalle de entrega",
+  map: "Confirma tu ubicación",
+  confirm: "Confirma tu entrega",
 };
 
 export function AddressPickerModal({
@@ -24,6 +28,7 @@ export function AddressPickerModal({
   onConfirm,
 }: AddressPickerModalProps) {
   const picker = useAddressPicker(initialDetails, onConfirm, onClose);
+  const dragControls = useDragControls();
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -33,35 +38,67 @@ export function AddressPickerModal({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
 
+  const handleDragEnd = (
+    _event: MouseEvent | TouchEvent | PointerEvent,
+    info: PanInfo
+  ) => {
+    if (info.offset.y > 110 || info.velocity.y > 480) {
+      onClose();
+    }
+  };
+
   return (
-    <div
-      className="fixed inset-0 z-[60] flex items-end justify-center bg-black/75 backdrop-blur-xs sm:items-center sm:p-4"
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+      className="fixed inset-0 z-[60] flex items-end justify-center bg-black/50 sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Configurar entrega del pedido"
     >
       <div onClick={onClose} className="fixed inset-0" />
 
-      <div className="animate-sheet-up relative z-10 flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl border border-border bg-surface text-foreground shadow-2xl sm:max-w-md sm:rounded-3xl">
-        <div className="flex justify-center pt-2.5 pb-1 sm:hidden">
-          <span className="h-1.5 w-12 rounded-full bg-border" />
+      <motion.div
+        initial={{ opacity: 0, y: "100%" }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: "100%" }}
+        transition={{ type: "spring", stiffness: 360, damping: 34 }}
+        drag="y"
+        dragControls={dragControls}
+        dragListener={false}
+        dragConstraints={{ top: 0, bottom: 0 }}
+        dragElastic={{ top: 0.18, bottom: 0.85 }}
+        onDragEnd={handleDragEnd}
+        className="relative z-10 flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl bg-surface text-foreground shadow-2xl sm:max-w-lg sm:rounded-3xl"
+      >
+        {/* Zona deslizable superior estilo iOS (línea oscura + cabecera) */}
+        <div
+          onPointerDown={(event) => dragControls.start(event)}
+          className="cursor-grab touch-none select-none active:cursor-grabbing"
+        >
+          <div className="flex justify-center pt-3 pb-1.5 sm:hidden">
+            <span className="h-1.5 w-12 rounded-full bg-foreground/40 transition-colors active:bg-foreground/65" />
+          </div>
+
+          <div className="flex items-center justify-between px-6 pt-3 pb-3 sm:pt-5">
+            <h3 className="font-display text-lg font-extrabold tracking-tight text-foreground">
+              {STEP_TITLES[picker.step]}
+            </h3>
+            <button
+              type="button"
+              onPointerDown={(event) => event.stopPropagation()}
+              onClick={onClose}
+              aria-label="Cerrar"
+              className="p-1 text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <FiX className="h-5 w-5" />
+            </button>
+          </div>
         </div>
 
-        <div className="flex items-center justify-between border-b border-border px-5 py-4">
-          <h3 className="font-display text-base font-extrabold text-foreground sm:text-lg">
-            {STEP_TITLES[picker.step]}
-          </h3>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Cerrar"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:border-cta hover:text-foreground"
-          >
-            <FiX className="h-4 w-4" />
-          </button>
-        </div>
-
-        <div className="flex-1 overflow-y-auto px-5 py-5">
+        <div className="flex-1 overflow-y-auto px-6 pt-2 pb-7">
           {picker.step === "choose" && (
             <ChooseStep
               mode={picker.mode}
@@ -71,6 +108,7 @@ export function AddressPickerModal({
               onShareLocation={picker.shareCurrentLocation}
               onOpenManualMap={picker.openManualMap}
               onConfirmPickup={picker.confirmPickup}
+              onClose={onClose}
             />
           )}
 
@@ -107,7 +145,7 @@ export function AddressPickerModal({
             />
           )}
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

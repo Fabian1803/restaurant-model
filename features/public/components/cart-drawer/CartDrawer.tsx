@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { FiUser, FiX } from "react-icons/fi";
 import { useMenuStore } from "@/features/public/store";
 import type { OrderCustomerDetails } from "@/features/public/types/menu";
@@ -60,103 +61,124 @@ export function CartDrawer({
 
   return (
     <>
-      {totalItems > 0 && !isCartOpen && !hideFloatingBar && (
-        <CartFloatingBar
-          totalItems={totalItems}
-          subtotal={subtotal}
-          onOpen={openCart}
-        />
-      )}
+      <AnimatePresence>
+        {totalItems > 0 && !isCartOpen && !hideFloatingBar && (
+          <motion.div
+            key="cart-floating-bar"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 24 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <CartFloatingBar
+              totalItems={totalItems}
+              subtotal={subtotal}
+              onOpen={openCart}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      {isCartOpen && (
-        <div
-          className="fixed inset-0 z-50 flex justify-end"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Resumen de tu pedido"
-        >
+      <AnimatePresence>
+        {isCartOpen && (
           <div
-            onClick={closeCart}
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
-          />
+            className="fixed inset-0 z-50 flex justify-end"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Resumen de tu pedido"
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22 }}
+              onClick={closeCart}
+              className="fixed inset-0 bg-black/40"
+            />
 
-          <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-surface text-foreground shadow-2xl">
-            <div className="flex items-center justify-between border-b border-border bg-primary px-5 py-4 text-primary-foreground">
-              <div>
-                <h2 className="font-display text-base font-bold">
-                  Tu cesta ({shift === "day" ? "Día" : "Noche"})
+            <motion.aside
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", stiffness: 360, damping: 36 }}
+              className="relative z-10 flex h-full w-full max-w-md flex-col bg-surface text-foreground shadow-2xl"
+            >
+              {/* Cabecera limpia en blanco / superficie */}
+              <div className="flex items-center justify-between border-b border-border/70 px-6 py-4">
+                <h2 className="font-display text-lg font-extrabold tracking-tight text-foreground">
+                  Tu cesta
                 </h2>
-                <p className="text-xs text-primary-foreground/75">
-                  Revisa tus platos e ingresa tu dirección
-                </p>
+                <button
+                  type="button"
+                  onClick={closeCart}
+                  aria-label="Cerrar cesta"
+                  className="p-1.5 text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  <FiX className="h-5 w-5" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={closeCart}
-                aria-label="Cerrar cesta"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-primary-foreground transition-colors hover:bg-white/20"
-              >
-                <FiX className="h-5 w-5" />
-              </button>
-            </div>
 
-            <div className="flex-1 space-y-5 overflow-y-auto px-5 py-5">
-              {cartItems.length === 0 ? (
-                <CartEmptyState onExplore={closeCart} />
-              ) : (
-                <>
-                  <CartItemList
-                    items={cartItems}
-                    totalItems={totalItems}
-                    onIncrement={incrementEntry}
-                    onDecrement={decrementEntry}
-                    onRemove={removeEntry}
-                    onClear={clearCart}
-                  />
+              {/* Cuerpo */}
+              <div className="flex-1 overflow-y-auto px-6 py-5">
+                {cartItems.length === 0 ? (
+                  <CartEmptyState onExplore={closeCart} />
+                ) : (
+                  <div className="space-y-6">
+                    <CartItemList
+                      items={cartItems}
+                      totalItems={totalItems}
+                      onIncrement={incrementEntry}
+                      onDecrement={decrementEntry}
+                      onRemove={removeEntry}
+                      onClear={clearCart}
+                    />
 
-                  <div className="relative">
-                    <FiUser
-                      aria-hidden="true"
-                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-                    />
-                    <input
-                      type="text"
-                      aria-label="Tu nombre"
-                      placeholder="Tu nombre (opcional)"
-                      value={details.customerName}
-                      onChange={(e) =>
-                        setDetails((prev) => ({
-                          ...prev,
-                          customerName: e.target.value,
-                        }))
-                      }
-                      className="h-11 w-full rounded-xl border border-border bg-background pr-3.5 pl-10 text-sm text-foreground placeholder:text-muted-foreground/75 focus:border-cta focus:outline-none"
-                    />
+                    <div className="relative border-t border-border/60 pt-5">
+                      <FiUser
+                        aria-hidden="true"
+                        className="pointer-events-none absolute top-1/2 left-0 mt-2.5 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+                      />
+                      <input
+                        type="text"
+                        aria-label="Tu nombre"
+                        placeholder="Tu nombre (opcional)"
+                        value={details.customerName}
+                        onChange={(e) =>
+                          setDetails((prev) => ({
+                            ...prev,
+                            customerName: e.target.value,
+                          }))
+                        }
+                        className="h-10 w-full border-b border-border bg-transparent pr-2 pl-7 text-sm text-foreground placeholder:text-muted-foreground/75 transition-colors focus:border-cta focus:outline-none"
+                      />
+                    </div>
                   </div>
-                </>
+                )}
+              </div>
+
+              {cartItems.length > 0 && (
+                <CartCheckoutFooter
+                  shift={shift}
+                  cartItems={cartItems}
+                  details={details}
+                  subtotal={subtotal}
+                  onOpenAddressModal={() => setIsAddressModalOpen(true)}
+                />
               )}
-            </div>
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
 
-            {cartItems.length > 0 && (
-              <CartCheckoutFooter
-                shift={shift}
-                cartItems={cartItems}
-                details={details}
-                subtotal={subtotal}
-                onOpenAddressModal={() => setIsAddressModalOpen(true)}
-              />
-            )}
-          </aside>
-        </div>
-      )}
-
-      {isAddressModalOpen && (
-        <AddressPickerModal
-          initialDetails={details}
-          onClose={() => setIsAddressModalOpen(false)}
-          onConfirm={(updated) => setDetails(updated)}
-        />
-      )}
+      <AnimatePresence>
+        {isAddressModalOpen && (
+          <AddressPickerModal
+            initialDetails={details}
+            onClose={() => setIsAddressModalOpen(false)}
+            onConfirm={(updated) => setDetails(updated)}
+          />
+        )}
+      </AnimatePresence>
     </>
   );
 }

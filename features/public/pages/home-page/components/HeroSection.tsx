@@ -1,17 +1,22 @@
 "use client";
 
+import { useMemo } from "react";
 import Image from "next/image";
 import { FiArrowDown, FiStar, FiZap } from "react-icons/fi";
-import { useMenuStore } from "@/features/public/context/menu-store";
-import type { MenuItem } from "@/features/public/types/menu";
+import { Div, H1, P } from "@/components/motion";
+import { useMenuStore } from "@/features/public/store";
 import { formatPrice } from "@/features/public/utils/whatsapp";
 
-interface HeroSectionProps {
-  promoItem?: MenuItem;
-}
-
-export function HeroSection({ promoItem }: HeroSectionProps) {
+export function HeroSection() {
   const { shift, shiftContent, addItem, openCart } = useMenuStore();
+
+  const promoItem = useMemo(
+    () =>
+      shiftContent.items.find(
+        (item) => item.id === shiftContent.promoBanner.itemId
+      ),
+    [shiftContent]
+  );
 
   return (
     <section
@@ -38,21 +43,36 @@ export function HeroSection({ promoItem }: HeroSectionProps) {
 
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 pt-22 pb-12 sm:px-6 sm:pt-26 sm:pb-16 lg:grid-cols-12 lg:gap-6 lg:px-8 lg:pt-28 lg:pb-20">
         {/* Columna izquierda: copy editorial + acciones */}
-        <div className="lg:col-span-6">
+        <div key={`hero-copy-${shift}`} className="lg:col-span-6">
 
-          <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.08] tracking-tight whitespace-pre-line text-foreground sm:text-5xl lg:text-[3.4rem]">
+          <H1
+            immediate
+            delay={0.08}
+            duration={0.5}
+            className="mt-6 font-display text-4xl font-extrabold leading-[1.08] tracking-tight whitespace-pre-line text-foreground sm:text-5xl lg:text-[3.4rem]"
+          >
             {shiftContent.heroTitle}{" "}
             <span className={shift === "day" ? "text-secondary" : "text-cta"}>
               {shiftContent.heroHighlight}
             </span>
-          </h1>
+          </H1>
 
-          <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
+          <P
+            immediate
+            delay={0.16}
+            duration={0.45}
+            className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground"
+          >
             {shiftContent.heroDescription}
-          </p>
+          </P>
 
           {/* Barra de acción limpia */}
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <Div
+            immediate
+            delay={0.22}
+            duration={0.45}
+            className="mt-8 flex flex-wrap items-center gap-3"
+          >
             <a
               href="#carta"
               className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-cta px-6 text-sm font-bold text-cta-foreground shadow-sm transition-all hover:bg-cta-hover active:scale-[0.98]"
@@ -74,10 +94,16 @@ export function HeroSection({ promoItem }: HeroSectionProps) {
                 <span>Pedir promo ({formatPrice(promoItem.price)})</span>
               </button>
             )}
-          </div>
+          </Div>
 
           {/* Indicadores rápidos */}
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-muted-foreground">
+          <Div
+            immediate
+            preset="fade"
+            delay={0.3}
+            duration={0.45}
+            className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-muted-foreground"
+          >
             <span className="inline-flex items-center gap-1.5">
               <FiStar aria-hidden="true" className="h-3.5 w-3.5 text-accent" />
               Preparado al momento
@@ -86,17 +112,24 @@ export function HeroSection({ promoItem }: HeroSectionProps) {
               <span className={shift === "day" ? "text-secondary" : "text-cta"}>
                 ●
               </span>
-              Delivery, recojo o mesa
+              Delivery o para llevar
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="text-[#25D366]">●</span> Pedido directo por
               WhatsApp
             </span>
-          </div>
+          </Div>
         </div>
 
         {/* Columna derecha: plato protagonista integrado al fondo */}
-        <div className="relative flex items-center justify-center lg:col-span-6 lg:justify-end">
+        <Div
+          key={`hero-plate-${shift}`}
+          immediate
+          preset="scale"
+          delay={0.12}
+          duration={0.55}
+          className="relative flex items-center justify-center lg:col-span-6 lg:justify-end"
+        >
           <div
             className={`relative aspect-square w-full max-w-[440px] sm:max-w-[530px] lg:-my-8 lg:-mr-6 lg:w-[112%] lg:max-w-[620px] ${shift === "day"
                 ? "[mask-image:radial-gradient(closest-side,black_76%,transparent_100%)]"
@@ -118,7 +151,7 @@ export function HeroSection({ promoItem }: HeroSectionProps) {
                 }`}
             />
           </div>
-        </div>
+        </Div>
       </div>
     </section>
   );
