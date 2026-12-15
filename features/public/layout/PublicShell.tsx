@@ -39,16 +39,17 @@ function PublicFloatingActions() {
 
 export function PublicShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const isProductDetailRoute = pathname.startsWith("/plato/");
+  const isStandaloneRoute =
+    pathname.startsWith("/plato/") || pathname.startsWith("/ticket/");
 
   return (
     <MenuStoreProvider>
       <div className="flex min-h-screen flex-col bg-background text-foreground transition-colors duration-200">
-        {!isProductDetailRoute && <PublicHeader />}
+        {!isStandaloneRoute && <PublicHeader />}
         <main className="flex-1">{children}</main>
-        {!isProductDetailRoute && <PublicFooter />}
-        {!isProductDetailRoute && <PublicFloatingActions />}
-        <CartDrawer hideFloatingBar={isProductDetailRoute} />
+        {!isStandaloneRoute && <PublicFooter />}
+        {!isStandaloneRoute && <PublicFloatingActions />}
+        <CartDrawer hideFloatingBar={isStandaloneRoute} />
       </div>
     </MenuStoreProvider>
   );

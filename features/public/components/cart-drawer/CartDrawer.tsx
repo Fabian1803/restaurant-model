@@ -1,14 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { FiShoppingBag, FiX } from "react-icons/fi";
 import { useMenuStore } from "@/features/public/store";
 import type { OrderCustomerDetails } from "@/features/public/types/menu";
-import {
-  buildWhatsAppOrderMessage,
-  buildWhatsAppUrl,
-  formatPrice,
-} from "@/features/public/utils/whatsapp";
+import { formatPrice } from "@/features/public/utils/whatsapp";
 import {
   CartCheckoutFooter,
   CartItemList,
@@ -56,16 +52,6 @@ export function CartDrawer({
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isCartOpen, closeCart]);
-
-  const whatsappMessage = useMemo(
-    () => buildWhatsAppOrderMessage(shift, cartItems, details),
-    [shift, cartItems, details]
-  );
-
-  const whatsappHref = useMemo(
-    () => buildWhatsAppUrl(whatsappMessage),
-    [whatsappMessage]
-  );
 
   return (
     <>
@@ -168,8 +154,6 @@ export function CartDrawer({
                 cartItems={cartItems}
                 details={details}
                 subtotal={subtotal}
-                whatsappMessage={whatsappMessage}
-                whatsappHref={whatsappHref}
               />
             )}
           </aside>

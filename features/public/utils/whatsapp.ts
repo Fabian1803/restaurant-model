@@ -31,7 +31,8 @@ export function buildGoogleMapsLink(lat: number, lng: number): string {
 export function buildWhatsAppOrderMessage(
   shift: ShiftMode,
   cartItems: CartItem[],
-  details: OrderCustomerDetails
+  details: OrderCustomerDetails,
+  ticketUrl?: string
 ): string {
   const brandName = SHIFT_DATA[shift].brandName;
   const shiftTitle =
@@ -104,6 +105,13 @@ export function buildWhatsAppOrderMessage(
   }
 
   lines.push(`• Pago: ${PAYMENT_LABELS[details.paymentMethod]}`);
+
+  if (ticketUrl) {
+    lines.push(``);
+    lines.push(`🧾 *Ver boleta visual del pedido:*`);
+    lines.push(ticketUrl);
+  }
+
   lines.push(``);
   lines.push(`¡Muchas gracias!`);
 

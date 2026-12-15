@@ -1,23 +1,32 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa6";
-import { FiShare2 } from "react-icons/fi";
+import { FiFileText, FiShare2 } from "react-icons/fi";
 import type {
   CartItem,
   OrderCustomerDetails,
   ShiftMode,
 } from "@/features/public/types/menu";
 import { generateOrderReceiptFile } from "@/features/public/utils/order-receipt-image";
-import { formatPrice } from "@/features/public/utils/whatsapp";
+import {
+  buildTicketAbsoluteUrl,
+  buildTicketPath,
+  createTicketPayload,
+  encodeTicketPayload,
+} from "@/features/public/utils/ticket-codec";
+import {
+  buildWhatsAppOrderMessage,
+  buildWhatsAppUrl,
+  formatPrice,
+} from "@/features/public/utils/whatsapp";
 
 interface CartCheckoutFooterProps {
   shift: ShiftMode;
   cartItems: CartItem[];
   details: OrderCustomerDetails;
   subtotal: number;
-  whatsappMessage: string;
-  whatsappHref: string;
 }
 
 export function CartCheckoutFooter({
@@ -25,24 +34,57 @@ export function CartCheckoutFooter({
   cartItems,
   details,
   subtotal,
-  whatsappMessage,
-  whatsappHref,
 }: CartCheckoutFooterProps) {
   const [isSharingImage, setIsSharingImage] = useState(false);
   const [shareFeedback, setShareFeedback] = useState<string | null>(null);
+
+  const buildFreshToken = () => {
+    const timeLabel = new Date().toLocaleTimeString("es-PE", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    const payload = createTicketPayload(shift, cartItems, details, timeLabel);
+    return encodeTicketPayload(payload);
+  };
+
+  // Token estable para el enlace directo "Ver boleta"
+  const previewToken = encodeTicketPayload(
+    createTicketPayload(shift, cartItems, details, "Hoy")
+  );
+  const previewPath = buildTicketPath(previewToken);
+
+  const handleSendWhatsApp = () => {
+    const token = buildFreshToken();
+    const ticketUrl = buildTicketAbsoluteUrl(token);
+    const message = buildWhatsAppOrderMessage(
+      shift,
+      cartItems,
+      details,
+      ticketUrl
+    );
+    const url = buildWhatsAppUrl(message);
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
 
   const handleShareReceiptImage = async () => {
     setIsSharingImage(true);
     setShareFeedback(null);
 
     try {
+      const token = buildFreshToken();
+      const ticketUrl = buildTicketAbsoluteUrl(token);
+      const message = buildWhatsAppOrderMessage(
+        shift,
+        cartItems,
+        details,
+        ticketUrl
+      );
       const receiptFile = await generateOrderReceiptFile(
         shift,
         cartItems,
         details
       );
 
-      // 1. Intenta enviar imagen real mediante Web Share API (móviles y navegadores compatibles)
       if (
         typeof navigator !== "undefined" &&
         typeof navigator.share === "function" &&
@@ -51,14 +93,13 @@ export function CartCheckoutFooter({
       ) {
         await navigator.share({
           title: "Resumen de pedido · Los 7 Machos",
-          text: whatsappMessage,
+          text: message,
           files: [receiptFile],
         });
         setShareFeedback("Imagen compartida correctamente.");
         return;
       }
 
-      // 2. Fallback en navegadores de escritorio que no soportan envío de archivos por Web Share
       const downloadUrl = URL.createObjectURL(receiptFile);
       const link = document.createElement("a");
       link.href = downloadUrl;
@@ -68,14 +109,9 @@ export function CartCheckoutFooter({
       link.remove();
       URL.revokeObjectURL(downloadUrl);
 
-      setShareFeedback(
-        "Boleta PNG descargada (tu navegador no soporta Web Share con archivos). Adjúntala en WhatsApp."
-      );
+      setShareFeedback("Boleta PNG descargada.");
     } catch (err) {
-      // Si el usuario cancela el panel nativo de compartir, no mostramos error
-      if (err instanceof Error && err.name === "AbortError") {
-        return;
-      }
+      if (err instanceof Error && err.name === "AbortError") return;
       setShareFeedback("No se pudo generar la imagen. Intenta por WhatsApp.");
     } finally {
       setIsSharingImage(false);
@@ -93,31 +129,38 @@ export function CartCheckoutFooter({
         </span>
       </div>
 
-      {/* Botón principal: WhatsApp directo */}
-      <a
-        href={whatsappHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-cta px-4 py-3 text-sm font-bold text-cta-foreground shadow-md transition-colors hover:bg-cta-hover"
+      {/* Botón principal: WhatsApp directo con enlace a boleta visual + vista previa OG */}
+      <button
+        type="button"
+        onClick={handleSendWhatsApp}
+        className="flex w-full items-center justify-center gap-2 rounded-xl bg-cta px-4 py-3 text-sm font-bold text-cta-foreground shadow-md transition-colors hover:bg-cta-hover active:scale-[0.99]"
       >
         <FaWhatsapp aria-hidden="true" className="h-5 w-5" />
         <span>Enviar pedido por WhatsApp</span>
-      </a>
-
-      {/* Botón secundario: Enviar imagen real de boleta vía Web Share API */}
-      <button
-        type="button"
-        disabled={isSharingImage}
-        onClick={handleShareReceiptImage}
-        className="flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 py-2.5 text-xs font-bold text-foreground transition-colors hover:border-cta disabled:opacity-60"
-      >
-        <FiShare2 aria-hidden="true" className="h-4 w-4 text-cta" />
-        <span>
-          {isSharingImage
-            ? "Generando imagen del pedido..."
-            : "Enviar boleta como imagen (Web Share)"}
-        </span>
       </button>
+
+      {/* Acciones rápidas secundarias: Ver boleta visual / Compartir PNG */}
+      <div className="grid grid-cols-2 gap-2">
+        <Link
+          href={previewPath}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-center gap-1.5 rounded-xl border border-border bg-background px-3 py-2 text-xs font-bold text-foreground transition-colors hover:border-cta"
+        >
+          <FiFileText aria-hidden="true" className="h-3.5 w-3.5 text-cta" />
+          <span>Ver boleta</span>
+        </Link>
+
+        <button
+          type="button"
+          disabled={isSharingImage}
+          onClick={handleShareReceiptImage}
+          className="flex items-center justify-center gap-1.5 rounded-xl border border-border bg-background px-3 py-2 text-xs font-bold text-foreground transition-colors hover:border-cta disabled:opacity-60"
+        >
+          <FiShare2 aria-hidden="true" className="h-3.5 w-3.5 text-cta" />
+          <span>{isSharingImage ? "Generando..." : "Compartir PNG"}</span>
+        </button>
+      </div>
 
       {shareFeedback && (
         <p className="text-center text-[11px] font-medium text-muted-foreground">
