@@ -1,0 +1,1 @@
+export { CartCheckoutFooter } from "./CartCheckoutFooter";

@@ -7,15 +7,16 @@ import {
   FiArrowLeft,
   FiCheckCircle,
   FiClock,
-  FiCreditCard,
   FiExternalLink,
+  FiHome,
   FiMapPin,
   FiPrinter,
+  FiShoppingBag,
   FiUser,
 } from "react-icons/fi";
 import { SHIFT_DATA } from "@/features/public/data/menu-data";
 import { useMenuStore } from "@/features/public/store";
-import type { DeliveryMethod, PaymentMethod } from "@/features/public/types/menu";
+import type { DeliveryMethod } from "@/features/public/types/menu";
 import type { TicketOrderPayload } from "@/features/public/utils/ticket-codec";
 import {
   buildGoogleMapsLink,
@@ -24,14 +25,7 @@ import {
 
 const DELIVERY_LABELS: Record<DeliveryMethod, string> = {
   delivery: "Delivery a domicilio",
-  pickup: "Recojo en local",
-  table: "Consumo en mesa",
-};
-
-const PAYMENT_LABELS: Record<PaymentMethod, string> = {
-  yape_plin: "Yape / Plin",
-  cash: "Efectivo",
-  card: "Tarjeta / POS",
+  pickup: "Para llevar (Recojo en local)",
 };
 
 function buildOsmEmbedUrl(lat: number, lng: number): string {
@@ -202,21 +196,23 @@ export function TicketPage({ ticket }: { ticket: TicketOrderPayload }) {
                 )}
 
                 <p className="flex items-center gap-2 text-foreground">
-                  <FiCreditCard className="h-4 w-4 shrink-0 text-secondary night:text-accent" />
-                  <span>
-                    {DELIVERY_LABELS[ticket.deliveryMethod]} ·{" "}
-                    <strong>{PAYMENT_LABELS[ticket.paymentMethod]}</strong>
+                  <FiShoppingBag className="h-4 w-4 shrink-0 text-secondary night:text-accent" />
+                  <span className="font-semibold">
+                    {DELIVERY_LABELS[ticket.deliveryMethod]}
                   </span>
                 </p>
 
-                {ticket.addressOrTable && (
+                {ticket.address && (
                   <p className="flex items-start gap-2 text-foreground">
                     <FiMapPin className="mt-0.5 h-4 w-4 shrink-0 text-secondary night:text-accent" />
-                    <span>
-                      {ticket.deliveryMethod === "table"
-                        ? `Mesa: ${ticket.addressOrTable}`
-                        : ticket.addressOrTable}
-                    </span>
+                    <span>{ticket.address}</span>
+                  </p>
+                )}
+
+                {ticket.deliveryDetail && (
+                  <p className="flex items-start gap-2 text-foreground">
+                    <FiHome className="mt-0.5 h-4 w-4 shrink-0 text-secondary night:text-accent" />
+                    <span>Detalle: {ticket.deliveryDetail}</span>
                   </p>
                 )}
               </div>

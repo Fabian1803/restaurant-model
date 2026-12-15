@@ -9,7 +9,37 @@ interface UseGeolocationResult {
   locateUser: () => Promise<CustomerLocation | null>;
 }
 
-async function reverseGeocode(lat: number, lng: number): Promise<string> {
+interface NominatimAddress {
+  road?: string;
+  house_number?: string;
+  suburb?: string;
+  neighbourhood?: string;
+  city?: string;
+  town?: string;
+  district?: string;
+}
+
+function formatNominatimAddress(
+  lat: number,
+  lng: number,
+  displayName?: string,
+  addr?: NominatimAddress
+): string {
+  if (addr) {
+    const street = [addr.road, addr.house_number].filter(Boolean).join(" ");
+    const area =
+      addr.suburb || addr.neighbourhood || addr.district || addr.city || addr.town;
+    const shortAddress = [street, area].filter(Boolean).join(", ");
+    if (shortAddress) return shortAddress;
+  }
+
+  return (
+    displayName?.split(",").slice(0, 3).join(",").trim() ||
+    `Ubicación GPS (${lat.toFixed(5)}, ${lng.toFixed(5)})`
+  );
+}
+
+export async function reverseGeocode(lat: number, lng: number): Promise<string> {
   try {
     const response = await fetch(
       `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=es`,
@@ -22,30 +52,55 @@ async function reverseGeocode(lat: number, lng: number): Promise<string> {
 
     const data = (await response.json()) as {
       display_name?: string;
-      address?: {
-        road?: string;
-        house_number?: string;
-        suburb?: string;
-        city?: string;
-        town?: string;
-        district?: string;
-      };
+      address?: NominatimAddress;
     };
 
-    const addr = data.address;
-    if (addr) {
-      const street = [addr.road, addr.house_number].filter(Boolean).join(" ");
-      const area = addr.suburb || addr.district || addr.city || addr.town;
-      const shortAddress = [street, area].filter(Boolean).join(", ");
-      if (shortAddress) return shortAddress;
-    }
-
-    return (
-      data.display_name?.split(",").slice(0, 3).join(",").trim() ||
-      `Ubicación GPS (${lat.toFixed(5)}, ${lng.toFixed(5)})`
-    );
+    return formatNominatimAddress(lat, lng, data.display_name, data.address);
   } catch {
     return `Ubicación GPS (${lat.toFixed(5)}, ${lng.toFixed(5)})`;
+  }
+}
+
+export async function forwardGeocode(
+  query: string
+): Promise<CustomerLocation | null> {
+  const clean = query.trim();
+  if (!clean) return null;
+
+  try {
+    const response = await fetch(
+      `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=1&countrycodes=pe&accept-language=es&q=${encodeURIComponent(clean)}`,
+      { headers: { Accept: "application/json" } }
+    );
+
+    if (!response.ok) return null;
+
+    const results = (await response.json()) as {
+      lat: string;
+      lon: string;
+      display_name?: string;
+      address?: NominatimAddress;
+    }[];
+
+    const first = results[0];
+    if (!first) return null;
+
+    const lat = Number(first.lat);
+    const lng = Number(first.lon);
+    if (Number.isNaN(lat) || Number.isNaN(lng)) return null;
+
+    return {
+      lat,
+      lng,
+      address: formatNominatimAddress(
+        lat,
+        lng,
+        first.display_name,
+        first.address
+      ),
+    };
+  } catch {
+    return null;
   }
 }
 

@@ -11,15 +11,8 @@ export const size = {
 export const contentType = "image/png";
 
 const DELIVERY_LABELS = {
-  delivery: "Delivery",
-  pickup: "Recojo en local",
-  table: "En mesa",
-} as const;
-
-const PAYMENT_LABELS = {
-  yape_plin: "Yape / Plin",
-  cash: "Efectivo",
-  card: "Tarjeta",
+  delivery: "Delivery a domicilio",
+  pickup: "Para llevar",
 } as const;
 
 export default async function OpenGraphTicketImage({
@@ -158,7 +151,7 @@ export default async function OpenGraphTicketImage({
             )}
             <span style={{ fontSize: 20, opacity: 0.8 }}>
               {ticket
-                ? `${DELIVERY_LABELS[ticket.deliveryMethod]} · ${PAYMENT_LABELS[ticket.paymentMethod]}`
+                ? DELIVERY_LABELS[ticket.deliveryMethod]
                 : "Pedido directo por WhatsApp"}
             </span>
           </div>

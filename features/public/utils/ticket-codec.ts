@@ -2,7 +2,6 @@ import type {
   CartItem,
   DeliveryMethod,
   OrderCustomerDetails,
-  PaymentMethod,
   ShiftMode,
 } from "@/features/public/types/menu";
 
@@ -26,8 +25,8 @@ export interface TicketOrderPayload {
   createdAt: string;
   customerName: string;
   deliveryMethod: DeliveryMethod;
-  addressOrTable: string;
-  paymentMethod: PaymentMethod;
+  address: string;
+  deliveryDetail: string;
   gps?: { lat: number; lng: number };
   items: TicketItemEntry[];
   total: number;
@@ -40,7 +39,7 @@ interface CompactTicketPayload {
   n: string;
   d: DeliveryMethod;
   a: string;
-  p: PaymentMethod;
+  r?: string;
   g?: [number, number];
   t: number;
   i: {
@@ -122,10 +121,10 @@ export function createTicketPayload(
     0
   );
 
-  const addressOrTable =
+  const address =
     details.deliveryMethod === "delivery"
-      ? details.addressOrTable.trim() || details.location?.address || ""
-      : details.addressOrTable.trim();
+      ? details.address.trim() || details.location?.address || ""
+      : "";
 
   return {
     code: buildOrderCode(total, cartItems.length),
@@ -133,8 +132,11 @@ export function createTicketPayload(
     createdAt: createdAtLabel,
     customerName: details.customerName.trim(),
     deliveryMethod: details.deliveryMethod,
-    addressOrTable,
-    paymentMethod: details.paymentMethod,
+    address,
+    deliveryDetail:
+      details.deliveryMethod === "delivery"
+        ? details.deliveryDetail.trim()
+        : "",
     gps:
       details.deliveryMethod === "delivery" && details.location
         ? { lat: details.location.lat, lng: details.location.lng }
@@ -151,8 +153,8 @@ export function encodeTicketPayload(payload: TicketOrderPayload): string {
     at: payload.createdAt,
     n: payload.customerName,
     d: payload.deliveryMethod,
-    a: payload.addressOrTable,
-    p: payload.paymentMethod,
+    a: payload.address,
+    r: payload.deliveryDetail || undefined,
     g: payload.gps
       ? [
           Number(payload.gps.lat.toFixed(5)),
@@ -191,9 +193,9 @@ export function decodeTicketPayload(token: string): TicketOrderPayload | null {
       shift: parsed.s,
       createdAt: parsed.at || "Hoy",
       customerName: parsed.n || "",
-      deliveryMethod: parsed.d || "delivery",
-      addressOrTable: parsed.a || "",
-      paymentMethod: parsed.p || "yape_plin",
+      deliveryMethod: parsed.d === "pickup" ? "pickup" : "delivery",
+      address: parsed.a || "",
+      deliveryDetail: parsed.r || "",
       gps:
         Array.isArray(parsed.g) && parsed.g.length === 2
           ? { lat: parsed.g[0], lng: parsed.g[1] }

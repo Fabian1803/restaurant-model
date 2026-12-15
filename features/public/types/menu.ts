@@ -1,8 +1,6 @@
 export type ShiftMode = "day" | "night";
 
-export type DeliveryMethod = "delivery" | "pickup" | "table";
-
-export type PaymentMethod = "yape_plin" | "cash" | "card";
+export type DeliveryMethod = "delivery" | "pickup";
 
 export type OptionSelectionType = "single" | "multiple" | "quantity";
 
@@ -104,7 +102,8 @@ export interface CustomerLocation {
 export interface OrderCustomerDetails {
   customerName: string;
   deliveryMethod: DeliveryMethod;
-  addressOrTable: string;
-  paymentMethod: PaymentMethod;
+  address: string;
+  deliveryDetail: string;
   location?: CustomerLocation | null;
+  isAddressConfirmed: boolean;
 }

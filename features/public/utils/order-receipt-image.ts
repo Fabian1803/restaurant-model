@@ -3,21 +3,13 @@ import type {
   CartItem,
   DeliveryMethod,
   OrderCustomerDetails,
-  PaymentMethod,
   ShiftMode,
 } from "@/features/public/types/menu";
 import { formatPrice } from "@/features/public/utils/whatsapp";
 
 const DELIVERY_LABELS: Record<DeliveryMethod, string> = {
   delivery: "Delivery a domicilio",
-  pickup: "Recojo en local",
-  table: "Consumo en mesa",
-};
-
-const PAYMENT_LABELS: Record<PaymentMethod, string> = {
-  yape_plin: "Yape / Plin",
-  cash: "Efectivo",
-  card: "Tarjeta / POS",
+  pickup: "Para llevar (Recojo en local)",
 };
 
 function wrapCanvasText(
@@ -236,7 +228,7 @@ export async function generateOrderReceiptFile(
   ctx.font = "600 17px system-ui, -apple-system, sans-serif";
 
   const infoLines: string[] = [
-    `Modalidad: ${DELIVERY_LABELS[details.deliveryMethod]}  ·  Pago: ${PAYMENT_LABELS[details.paymentMethod]}`,
+    `Modalidad: ${DELIVERY_LABELS[details.deliveryMethod]}`,
   ];
 
   if (details.customerName.trim()) {
@@ -244,19 +236,16 @@ export async function generateOrderReceiptFile(
   }
 
   if (details.deliveryMethod === "delivery") {
-    const addr =
-      details.addressOrTable.trim() || details.location?.address || "";
+    const addr = details.address.trim() || details.location?.address || "";
     if (addr) infoLines.push(`Dirección: ${addr}`);
+    if (details.deliveryDetail.trim()) {
+      infoLines.push(`Detalle: ${details.deliveryDetail.trim()}`);
+    }
     if (details.location) {
       infoLines.push(
         `GPS: ${details.location.lat.toFixed(5)}, ${details.location.lng.toFixed(5)}`
       );
     }
-  } else if (
-    details.deliveryMethod === "table" &&
-    details.addressOrTable.trim()
-  ) {
-    infoLines.push(`Mesa N°: ${details.addressOrTable.trim()}`);
   }
 
   for (const line of infoLines) {
