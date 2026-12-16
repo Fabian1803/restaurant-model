@@ -67,7 +67,6 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [{ url: "/images/logos/icon-01.webp", type: "image/webp" }],
-    shortcut: "/images/logos/icon-01.webp",
     apple: "/images/logos/icon-01.webp",
   },
   openGraph: {
