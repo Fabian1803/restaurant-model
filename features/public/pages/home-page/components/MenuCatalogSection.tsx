@@ -60,13 +60,12 @@ export function MenuCatalogSection() {
               key={category.id}
               type="button"
               onClick={() => setActiveCategory(category.id)}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-all ${
+              className={`inline-flex shrink-0 items-center rounded-full border px-4 py-2 text-sm font-semibold transition-all ${
                 isActive
                   ? "border-cta bg-cta text-cta-foreground shadow-xs"
                   : "border-border bg-surface text-foreground hover:border-secondary"
               }`}
             >
-              <span aria-hidden="true">{category.emoji}</span>
               <span>{category.label}</span>
             </button>
           );

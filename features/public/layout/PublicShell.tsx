@@ -13,7 +13,11 @@ import { CartDrawer } from "@/features/public/components/cart-drawer";
 import { buildWhatsAppUrl } from "@/features/public/utils/whatsapp";
 
 function isStandalonePathname(pathname: string): boolean {
-  return pathname.startsWith("/plato/") || pathname.startsWith("/ticket/");
+  return (
+    pathname.startsWith("/plato/") ||
+    pathname === "/ticket" ||
+    pathname.startsWith("/ticket/")
+  );
 }
 
 function PublicFloatingActions() {

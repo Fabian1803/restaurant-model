@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMenuStore } from "@/features/public/context/menu-store";
+import { useMenuStore } from "@/features/public/store";
 
 export function HeaderLogo() {
   const { shift, shiftContent } = useMenuStore();
@@ -16,13 +16,13 @@ export function HeaderLogo() {
       <Image
         src={shiftContent.logo}
         alt={shiftContent.brandName}
-        width={140}
-        height={64}
+        width={shift === "day" ? 500 : 414}
+        height={shift === "day" ? 281 : 414}
         priority
         className={
           shift === "day"
-            ? "h-13 w-auto max-w-[100px] object-contain drop-shadow-xs sm:h-14 sm:max-w-[116px]"
-            : "h-11 w-11 rounded-full object-contain shadow-xs ring-1 ring-white/10 sm:h-12 sm:w-12"
+            ? "h-12 w-auto object-contain drop-shadow-xs"
+            : "h-11 w-auto rounded-full object-contain shadow-xs ring-1 ring-white/10"
         }
       />
     </a>

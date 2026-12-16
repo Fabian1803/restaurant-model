@@ -38,13 +38,13 @@ export function ProductDetailHeader() {
           <Image
             src={shiftContent.logo}
             alt={shiftContent.brandName}
-            width={120}
-            height={52}
+            width={shift === "day" ? 500 : 414}
+            height={shift === "day" ? 281 : 414}
             priority
             className={
               shift === "day"
-                ? "h-12 w-auto max-w-[100px] object-contain"
-                : "h-11 w-11 rounded-full object-contain ring-1 ring-border"
+                ? "h-12 w-auto object-contain"
+                : "h-11 w-auto rounded-full object-contain ring-1 ring-border"
             }
           />
         </div>

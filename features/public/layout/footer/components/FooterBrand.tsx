@@ -17,34 +17,34 @@ export function FooterBrand() {
   const { shift, shiftContent } = useMenuStore();
 
   return (
-    <div className="flex flex-col items-start lg:col-span-4">
-      {/* Logo protagonista grande a la izquierda */}
+    <div className="flex max-w-sm flex-col items-center lg:col-span-4">
+      {/* Logo centrado controlado únicamente por altura (`h-... w-auto`) */}
       <a
         href="#"
         aria-label={`${shiftContent.brandName} — Ir al inicio`}
-        className="inline-block transition-transform duration-200 hover:scale-[1.02]"
+        className="flex justify-center transition-transform duration-200 hover:scale-[1.02]"
       >
         <Image
           src={shiftContent.logo}
           alt={shiftContent.brandName}
-          width={240}
-          height={120}
+          width={shift === "day" ? 500 : 414}
+          height={shift === "day" ? 281 : 414}
           className={
             shift === "day"
-              ? "h-24 w-auto max-w-[210px] object-contain drop-shadow-md sm:h-28 sm:max-w-[240px]"
-              : "h-24 w-24 rounded-full object-contain shadow-lg ring-2 ring-white/15 sm:h-28 sm:w-28"
+              ? "h-28 w-auto object-contain drop-shadow-md"
+              : "h-28 w-auto rounded-full object-contain shadow-lg ring-2 ring-white/15"
           }
         />
       </a>
 
-      <p className="mt-4 max-w-sm text-sm leading-relaxed text-primary-foreground/75">
+      <p className="mt-4 w-full text-justify text-sm leading-relaxed text-primary-foreground/75">
         {shift === "day"
-          ? "Cevichería y barra marina con pesca fresca preparada al momento. Por la tarde y noche, disfruta también nuestra propuesta de comida rápida."
-          : "Hamburguesas smash, alitas y combos preparados al fuego y al toque. Durante el día, te esperamos con nuestra carta marina de cevichería."}
+          ? "Cevichería y barra marina con pesca fresca preparada al momento, manteniendo el sabor auténtico de nuestra cocina. Por la tarde y noche, te esperamos también con nuestra carta de comida rápida."
+          : "Hamburguesas smash, alitas y combos preparados al fuego y al instante con ingredientes frescos. Durante el día, disfruta también nuestra propuesta marina de cevichería."}
       </p>
 
-      {/* Redes sociales formales */}
-      <div className="mt-5 flex items-center gap-2.5">
+      {/* Redes sociales sobrias */}
+      <div className="mt-5 flex w-full items-center justify-center gap-4">
         {SOCIAL_CHANNELS.map((channel) => {
           const Icon = SOCIAL_ICONS[channel.id];
           return (
@@ -55,9 +55,9 @@ export function FooterBrand() {
               rel="noopener noreferrer"
               aria-label={channel.name}
               title={`${channel.name} (${channel.handle})`}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-primary-foreground/80 transition-all hover:border-white/40 hover:bg-white/15 hover:text-white"
+              className="p-1 text-primary-foreground/70 transition-colors hover:text-white"
             >
-              <Icon aria-hidden="true" className="h-4 w-4" />
+              <Icon aria-hidden="true" className="h-4.5 w-4.5" />
             </a>
           );
         })}

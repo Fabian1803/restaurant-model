@@ -1,3 +1,4 @@
+import { ALL_MENU_ITEMS } from "@/features/public/data/menu-data";
 import type {
   CartItem,
   DeliveryMethod,
@@ -36,14 +37,17 @@ interface CompactTicketPayload {
   id: string;
   s: ShiftMode;
   at: string;
-  n: string;
+  n?: string;
   d: DeliveryMethod;
-  a: string;
+  a?: string;
   r?: string;
   g?: [number, number];
   t: number;
   i: {
-    n: string;
+    /** Índice del plato en ALL_MENU_ITEMS para acortar la URL */
+    x?: number;
+    /** Nombre directo (respaldo si no hay índice) */
+    n?: string;
     q: number;
     u: number;
     o?: [string, number, number][];
@@ -51,27 +55,64 @@ interface CompactTicketPayload {
   }[];
 }
 
-function toBase64Url(input: string): string {
-  if (typeof Buffer !== "undefined") {
-    return Buffer.from(input, "utf-8")
-      .toString("base64")
-      .replace(/\+/g, "-")
-      .replace(/\//g, "_")
-      .replace(/=+$/g, "");
+const BASE62_ALPHABET =
+  "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+
+/**
+ * Codifica texto UTF-8 a una cadena alfanumérica pura [0-9A-Za-z] (Base62).
+ * Evita "_", "~", "*" y "." para que WhatsApp nunca rompa ni formatee el enlace.
+ */
+function encodeBase62(input: string): string {
+  const utf8 = new TextEncoder().encode(input);
+  // Byte centinela 0x01 al inicio para preservar ceros iniciales
+  let value = BigInt(1);
+  const byteBase = BigInt(256);
+
+  for (const byte of utf8) {
+    value = value * byteBase + BigInt(byte);
   }
 
-  const bytes = new TextEncoder().encode(input);
-  let binary = "";
-  for (const byte of bytes) {
-    binary += String.fromCharCode(byte);
+  const base = BigInt(62);
+  let encoded = "";
+  while (value > BigInt(0)) {
+    const remainder = Number(value % base);
+    encoded = BASE62_ALPHABET[remainder] + encoded;
+    value = value / base;
   }
-  return btoa(binary)
-    .replace(/\+/g, "-")
-    .replace(/\//g, "_")
-    .replace(/=+$/g, "");
+
+  return encoded || "0";
 }
 
-function fromBase64Url(token: string): string {
+function decodeBase62(token: string): string {
+  const base = BigInt(62);
+  let value = BigInt(0);
+
+  for (const char of token) {
+    const idx = BASE62_ALPHABET.indexOf(char);
+    if (idx === -1) {
+      throw new Error("Caracter inválido en token Base62");
+    }
+    value = value * base + BigInt(idx);
+  }
+
+  const bytes: number[] = [];
+  const byteBase = BigInt(256);
+  while (value > BigInt(0)) {
+    bytes.push(Number(value % byteBase));
+    value = value / byteBase;
+  }
+  bytes.reverse();
+
+  // Quita el byte centinela 0x01
+  if (bytes[0] !== 1) {
+    throw new Error("Sentinel inválido en token Base62");
+  }
+
+  return new TextDecoder().decode(new Uint8Array(bytes.slice(1)));
+}
+
+/** Respaldo para decodificar enlaces antiguos en Base64URL */
+function decodeLegacyBase64Url(token: string): string {
   const padded = token
     .replace(/-/g, "+")
     .replace(/_/g, "/")
@@ -151,9 +192,9 @@ export function encodeTicketPayload(payload: TicketOrderPayload): string {
     id: payload.code,
     s: payload.shift,
     at: payload.createdAt,
-    n: payload.customerName,
+    n: payload.customerName || undefined,
     d: payload.deliveryMethod,
-    a: payload.address,
+    a: payload.address || undefined,
     r: payload.deliveryDetail || undefined,
     g: payload.gps
       ? [
@@ -162,22 +203,43 @@ export function encodeTicketPayload(payload: TicketOrderPayload): string {
         ]
       : undefined,
     t: Number(payload.total.toFixed(2)),
-    i: payload.items.map((item) => ({
-      n: item.name,
-      q: item.qty,
-      u: Number(item.unitPrice.toFixed(2)),
-      o: item.options?.map((opt) => [opt.label, opt.qty, opt.price]),
-      m: item.note,
-    })),
+    i: payload.items.map((item) => {
+      const catalogIndex = ALL_MENU_ITEMS.findIndex(
+        (menuItem) => menuItem.name === item.name
+      );
+      return {
+        ...(catalogIndex >= 0 ? { x: catalogIndex } : { n: item.name }),
+        q: item.qty,
+        u: Number(item.unitPrice.toFixed(2)),
+        o: item.options?.map((opt) => [opt.label, opt.qty, opt.price]),
+        m: item.note,
+      };
+    }),
   };
 
-  return toBase64Url(JSON.stringify(compact));
+  return encodeBase62(JSON.stringify(compact));
 }
 
 export function decodeTicketPayload(token: string): TicketOrderPayload | null {
+  const cleanToken = decodeURIComponent(token).trim();
+  if (!cleanToken) return null;
+
+  let rawJson: string | null = null;
+
+  // 1. Intenta Base62 (formato nuevo seguro para WhatsApp)
   try {
-    const raw = fromBase64Url(decodeURIComponent(token));
-    const parsed = JSON.parse(raw) as Partial<CompactTicketPayload>;
+    rawJson = decodeBase62(cleanToken);
+  } catch {
+    // 2. Respaldo para enlaces antiguos Base64URL
+    try {
+      rawJson = decodeLegacyBase64Url(cleanToken);
+    } catch {
+      return null;
+    }
+  }
+
+  try {
+    const parsed = JSON.parse(rawJson) as Partial<CompactTicketPayload>;
 
     if (
       !parsed ||
@@ -202,7 +264,10 @@ export function decodeTicketPayload(token: string): TicketOrderPayload | null {
           : undefined,
       total: parsed.t,
       items: parsed.i.map((entry) => ({
-        name: entry.n,
+        name:
+          typeof entry.x === "number" && ALL_MENU_ITEMS[entry.x]
+            ? ALL_MENU_ITEMS[entry.x].name
+            : entry.n || "Plato",
         qty: entry.q,
         unitPrice: entry.u,
         options: entry.o?.map(([label, qty, price]) => ({
@@ -219,7 +284,7 @@ export function decodeTicketPayload(token: string): TicketOrderPayload | null {
 }
 
 export function buildTicketPath(token: string): string {
-  return `/ticket/${token}`;
+  return `/ticket?d=${token}`;
 }
 
 export function buildTicketAbsoluteUrl(token: string): string {

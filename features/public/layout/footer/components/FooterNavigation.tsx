@@ -1,17 +1,17 @@
 "use client";
 
-import { useMenuStore } from "@/features/public/context/menu-store";
+import { useMenuStore } from "@/features/public/store";
 
 export function FooterNavigation() {
   const { shift, setShift, openCart, totalItems } = useMenuStore();
 
   return (
     <div className="lg:col-span-2">
-      <h3 className="font-display text-xs font-bold tracking-widest text-primary-foreground/60 uppercase">
+      <h3 className="font-display text-[11px] font-bold tracking-widest text-primary-foreground/55 uppercase">
         Navegación
       </h3>
 
-      <ul className="mt-4 space-y-2.5 text-sm text-primary-foreground/80">
+      <ul className="mt-4 space-y-3 text-sm text-primary-foreground/80">
         <li>
           <a href="#" className="transition-colors hover:text-white">
             Inicio
@@ -28,7 +28,7 @@ export function FooterNavigation() {
             onClick={() => setShift(shift === "day" ? "night" : "day")}
             className="text-left transition-colors hover:text-white"
           >
-            {shift === "day" ? "Ver carta Nocturna" : "Ver carta Marina"}
+            {shift === "day" ? "Carta Nocturna" : "Carta Marina"}
           </button>
         </li>
         <li>
@@ -37,7 +37,7 @@ export function FooterNavigation() {
             onClick={openCart}
             className="text-left transition-colors hover:text-white"
           >
-            Mi pedido {totalItems > 0 ? `(${totalItems})` : ""}
+            Mi cesta{totalItems > 0 ? ` (${totalItems})` : ""}
           </button>
         </li>
       </ul>
