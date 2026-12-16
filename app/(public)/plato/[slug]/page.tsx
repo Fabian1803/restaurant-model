@@ -46,7 +46,7 @@ export async function generateMetadata({
       description,
       images: [
         {
-          url: "/images/og-cover.jpg?v=2",
+          url: "/images/og-preview.jpg",
           width: 1200,
           height: 630,
           type: "image/jpeg",
@@ -58,7 +58,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: `${title} · ${brandName}`,
       description,
-      images: ["/images/og-cover.jpg?v=2"],
+      images: ["/images/og-preview.jpg"],
     },
   };
 }
