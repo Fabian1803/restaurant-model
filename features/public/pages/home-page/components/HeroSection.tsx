@@ -25,19 +25,19 @@ export function HeroSection() {
           : "bg-gradient-to-b from-[#2A0E10] via-[#190B0C] to-background"
         }`}
     >
-      {/* Brillos atmosféricos acordes al turno */}
+      {/* Brillos atmosféricos ligeros (radial-gradient sin blur-3xl para fluidez en iOS) */}
       <div
         aria-hidden="true"
         className={
           shift === "day"
-            ? "pointer-events-none absolute -top-24 right-0 h-[480px] w-[480px] rounded-full bg-[#2596BE]/20 blur-3xl"
-            : "pointer-events-none absolute -top-20 right-[-4%] h-[540px] w-[540px] rounded-full bg-[#D32F2F]/35 blur-3xl"
+            ? "pointer-events-none absolute -top-28 -right-12 h-[560px] w-[560px] bg-[radial-gradient(circle_at_center,rgba(37,150,190,0.22)_0%,rgba(37,150,190,0)_70%)]"
+            : "pointer-events-none absolute -top-24 right-[-8%] h-[640px] w-[640px] bg-[radial-gradient(circle_at_center,rgba(211,47,47,0.34)_0%,rgba(211,47,47,0)_70%)]"
         }
       />
       {shift === "night" && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-[-6%] h-[340px] w-[340px] rounded-full bg-[#991B1B]/25 blur-3xl"
+          className="pointer-events-none absolute -bottom-10 left-[-10%] h-[420px] w-[420px] bg-[radial-gradient(circle_at_center,rgba(153,27,27,0.24)_0%,rgba(153,27,27,0)_70%)]"
         />
       )}
 
@@ -126,8 +126,8 @@ export function HeroSection() {
           key={`hero-plate-${shift}`}
           immediate
           preset="scale"
-          delay={0.12}
-          duration={0.55}
+          delay={0.04}
+          duration={0.35}
           className="relative flex items-center justify-center lg:col-span-6 lg:justify-end"
         >
           <div
@@ -146,6 +146,7 @@ export function HeroSection() {
               }
               fill
               priority
+              fetchPriority="high"
               sizes="(max-width: 640px) 440px, (max-width: 1024px) 530px, 620px"
               className={`object-cover object-center transition-transform duration-500 hover:scale-[1.03] ${shift === "day" ? "mix-blend-multiply" : ""
                 }`}

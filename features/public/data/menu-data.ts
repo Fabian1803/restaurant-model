@@ -156,7 +156,7 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
     heroHighlight: "Puro Sazón",
     heroDescription:
       "Pesca del día preparada al instante. Elige tus platos favoritos de nuestra carta digital y envía tu pedido directo por WhatsApp.",
-    heroImage: "/images/hero-plate-day.jpg",
+    heroImage: "/images/hero-plate-day.webp",
     promoBanner: {
       tag: "Recomendado del Mediodía",
       title: "Dúo Marino Clásico + Chicha 1L",
@@ -170,28 +170,28 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
         title: "Arma tu dúo",
         subtitle: "Dúos, tríos y arroces",
         categoryId: "duos",
-        image: "/images/dish-arroz-mariscos.jpg",
+        image: "/images/dish-arroz-mariscos.webp",
       },
       {
         id: "hl-day-ceviches",
         title: "Ceviches frescos",
         subtitle: "Pesca del día al limón",
         categoryId: "ceviches",
-        image: "/images/hero-plate-day.jpg",
+        image: "/images/hero-plate-day.webp",
       },
       {
         id: "hl-day-jaleas",
         title: "Jaleas & crocantes",
         subtitle: "Chicharrones para compartir",
         categoryId: "jaleas",
-        image: "/images/dish-jalea.jpg",
+        image: "/images/dish-jalea.webp",
       },
       {
         id: "hl-day-bebidas",
         title: "Bebidas heladas",
         subtitle: "Chicha y limonada frozen",
         categoryId: "bebidas",
-        image: "/images/dish-chicha.jpg",
+        image: "/images/dish-chicha.webp",
       },
     ],
     categories: [
@@ -216,7 +216,7 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
         spicyLevel: 2,
         serves: "1 persona",
         accentIcon: "🍋",
-        image: "/images/hero-plate-day.jpg",
+        image: "/images/hero-plate-day.webp",
       },
       {
         id: "day-ceviche-mixto",
@@ -230,7 +230,7 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
         spicyLevel: 2,
         serves: "1 persona",
         accentIcon: "🐙",
-        image: "/images/hero-day.jpg",
+        image: "/images/hero-plate-day.webp",
       },
       {
         id: "day-leche-tigre",
@@ -245,7 +245,7 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
         spicyLevel: 3,
         serves: "1 persona",
         accentIcon: "🌶️",
-        image: "/images/hero-plate-day.jpg",
+        image: "/images/hero-plate-day.webp",
       },
       {
         id: "day-chicharron-mixto",
@@ -258,7 +258,7 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
         price: 36,
         serves: "1-2 personas",
         accentIcon: "🍤",
-        image: "/images/dish-jalea.jpg",
+        image: "/images/dish-jalea.webp",
       },
       {
         id: "day-jalea-familiar",
@@ -273,7 +273,7 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
         badge: "Para compartir",
         serves: "2-3 personas",
         accentIcon: "🐟",
-        image: "/images/dish-jalea.jpg",
+        image: "/images/dish-jalea.webp",
       },
       {
         id: "day-duo-marino",
@@ -289,7 +289,7 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
         spicyLevel: 1,
         serves: "1-2 personas",
         accentIcon: "⭐",
-        image: "/images/dish-arroz-mariscos.jpg",
+        image: "/images/dish-arroz-mariscos.webp",
       },
       {
         id: "day-arroz-mariscos",
@@ -302,7 +302,7 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
         price: 35,
         serves: "1 persona",
         accentIcon: "🥘",
-        image: "/images/dish-arroz-mariscos.jpg",
+        image: "/images/dish-arroz-mariscos.webp",
       },
       {
         id: "day-trio-marino",
@@ -316,7 +316,7 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
         badge: "Favorito",
         serves: "2 personas",
         accentIcon: "🏆",
-        image: "/images/dish-jalea.jpg",
+        image: "/images/dish-jalea.webp",
       },
       {
         id: "day-chicha-jarra",
@@ -329,7 +329,7 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
         price: 16,
         serves: "3-4 vasos",
         accentIcon: "🟣",
-        image: "/images/dish-chicha.jpg",
+        image: "/images/dish-chicha.webp",
       },
       {
         id: "day-limonada-frozen",
@@ -342,7 +342,7 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
         price: 10,
         serves: "1 vaso",
         accentIcon: "🧊",
-        image: "/images/dish-chicha.jpg",
+        image: "/images/dish-chicha.webp",
       },
     ],
   },
@@ -359,7 +359,7 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
     heroHighlight: "de Noche",
     heroDescription:
       "La carne es débil: burgers smash, salchipapas bravas y combos calientes listos para pedir por WhatsApp en segundos.",
-    heroImage: "/images/hero-plate-night.jpg",
+    heroImage: "/images/hero-plate-night.webp",
     promoBanner: {
       tag: "Combo Nocturno",
       title: "Combo Doble Smash + Papas + Gaseosa",
@@ -373,28 +373,28 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
         title: "Arma tu combo",
         subtitle: "Boxes y promos nocturnas",
         categoryId: "combos",
-        image: "/images/dish-combo-night.jpg",
+        image: "/images/dish-combo-night.webp",
       },
       {
         id: "hl-night-burgers",
         title: "Burgers smash",
         subtitle: "Doble carne y cheddar",
         categoryId: "burgers",
-        image: "/images/hero-plate-night.jpg",
+        image: "/images/hero-plate-night.webp",
       },
       {
         id: "hl-night-salchipapas",
         title: "Salchipapas & alitas",
         subtitle: "Crocantes con cremas",
         categoryId: "salchipapas",
-        image: "/images/dish-salchipapa.jpg",
+        image: "/images/dish-salchipapa.webp",
       },
       {
         id: "hl-night-bebidas",
         title: "Shakes & frías",
         subtitle: "Milkshakes y gaseosas",
         categoryId: "bebidas",
-        image: "/images/dish-milkshake.jpg",
+        image: "/images/dish-milkshake.webp",
       },
     ],
     categories: [
@@ -418,7 +418,7 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
         badge: "Más pedida",
         serves: "Incluye papas",
         accentIcon: "🍔",
-        image: "/images/hero-plate-night.jpg",
+        image: "/images/hero-plate-night.webp",
       },
       {
         id: "night-bacon-bbq",
@@ -432,7 +432,7 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
         badge: "Top Ventas",
         serves: "Incluye papas",
         accentIcon: "🥓",
-        image: "/images/hero-night.jpg",
+        image: "/images/hero-plate-night.webp",
       },
       {
         id: "night-crispy-chicken",
@@ -445,7 +445,7 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
         price: 23,
         serves: "Incluye papas",
         accentIcon: "🍗",
-        image: "/images/hero-plate-night.jpg",
+        image: "/images/hero-plate-night.webp",
       },
       {
         id: "night-salchipapa-brava",
@@ -459,7 +459,7 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
         badge: "Favorita",
         serves: "1-2 personas",
         accentIcon: "🍟",
-        image: "/images/dish-salchipapa.jpg",
+        image: "/images/dish-salchipapa.webp",
       },
       {
         id: "night-alitas-x8",
@@ -473,7 +473,7 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
         spicyLevel: 2,
         serves: "1-2 personas",
         accentIcon: "🔥",
-        image: "/images/dish-combo-night.jpg",
+        image: "/images/dish-combo-night.webp",
       },
       {
         id: "night-broaster-pecho",
@@ -486,7 +486,7 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
         price: 21,
         serves: "1 persona",
         accentIcon: "🍗",
-        image: "/images/dish-salchipapa.jpg",
+        image: "/images/dish-salchipapa.webp",
       },
       {
         id: "night-combo-doble",
@@ -501,7 +501,7 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
         badge: "Ahorra S/ 5",
         serves: "1 persona",
         accentIcon: "⚡",
-        image: "/images/dish-combo-night.jpg",
+        image: "/images/dish-combo-night.webp",
       },
       {
         id: "night-combo-patas",
@@ -516,7 +516,7 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
         badge: "Promo",
         serves: "2 personas",
         accentIcon: "🎉",
-        image: "/images/dish-combo-night.jpg",
+        image: "/images/dish-combo-night.webp",
       },
       {
         id: "night-gaseosa-personal",
@@ -529,7 +529,7 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
         price: 6,
         serves: "500 ml",
         accentIcon: "🥤",
-        image: "/images/dish-milkshake.jpg",
+        image: "/images/dish-milkshake.webp",
       },
       {
         id: "night-milkshake-oreo",
@@ -542,7 +542,7 @@ export const SHIFT_DATA: Record<ShiftMode, ShiftContent> = {
         price: 15,
         serves: "16 oz",
         accentIcon: "🥛",
-        image: "/images/dish-milkshake.jpg",
+        image: "/images/dish-milkshake.webp",
       },
     ],
   },

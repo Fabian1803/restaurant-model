@@ -2,6 +2,7 @@
 
 import { useEffect, type ReactNode } from "react";
 import { SHIFT_DATA } from "@/features/public/data/menu-data";
+import { usePreloadOppositeShift } from "@/features/public/hooks";
 import { useMenuStore, useMenuStoreRaw } from "@/features/public/store";
 
 export { useMenuStore, useMenuStoreRaw };
@@ -26,6 +27,7 @@ function updateBrowserFavicon(iconHref: string) {
 
 export function MenuStoreProvider({ children }: { children: ReactNode }) {
   const shift = useMenuStoreRaw((state) => state.shift);
+  usePreloadOppositeShift(shift);
 
   useEffect(() => {
     const currentShift = SHIFT_DATA[shift];

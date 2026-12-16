@@ -1,5 +1,6 @@
 "use client";
 
+import { startTransition } from "react";
 import { create } from "zustand";
 import { SHIFT_DATA } from "@/features/public/data/menu-data";
 import type {
@@ -62,7 +63,7 @@ function buildCartEntryId(
   return `${itemId}__${optionsKey}__${noteKey}`;
 }
 
-export const useMenuStoreRaw = create<MenuStoreState>((set) => ({
+export const useMenuStoreRaw = create<MenuStoreState>((set, get) => ({
   shift: "day",
   searchQuery: "",
   selectedCategoryByShift: {
@@ -76,16 +77,20 @@ export const useMenuStoreRaw = create<MenuStoreState>((set) => ({
   isCartOpen: false,
 
   setShift: (mode) => {
+    if (get().shift === mode) return;
     syncDocumentTheme(mode);
-    set({ shift: mode, searchQuery: "" });
+    startTransition(() => {
+      set({ shift: mode, searchQuery: "" });
+    });
   },
 
-  toggleShift: () =>
-    set((state) => {
-      const next: ShiftMode = state.shift === "day" ? "night" : "day";
-      syncDocumentTheme(next);
-      return { shift: next, searchQuery: "" };
-    }),
+  toggleShift: () => {
+    const next: ShiftMode = get().shift === "day" ? "night" : "day";
+    syncDocumentTheme(next);
+    startTransition(() => {
+      set({ shift: next, searchQuery: "" });
+    });
+  },
 
   setSearchQuery: (query) => set({ searchQuery: query }),
 
