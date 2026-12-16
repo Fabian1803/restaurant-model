@@ -22,7 +22,7 @@ export function QuantityControl({
       <button
         type="button"
         onClick={onAdd}
-        aria-label={`Agregar ${itemName} a la cesta`}
+        aria-label={`Agregar ${itemName} a tu pedido`}
         className="absolute right-2.5 bottom-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-cta text-cta-foreground shadow-md transition-all hover:scale-105 hover:bg-cta-hover active:scale-95"
       >
         <FiPlus className="h-4 w-4 stroke-[2.5]" />

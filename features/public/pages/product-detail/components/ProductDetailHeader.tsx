@@ -19,14 +19,14 @@ export function ProductDetailHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-surface/95 text-foreground backdrop-blur-md">
-      <div className="mx-auto grid h-16 max-w-4xl grid-cols-3 items-center px-4 sm:px-6">
-        {/* Izquierda: [< Volver] */}
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-surface/95 text-foreground backdrop-blur-md">
+      <div className="mx-auto grid h-16 max-w-3xl grid-cols-3 items-center px-4 sm:px-6">
+        {/* Izquierda: < Volver minimalista */}
         <div className="flex justify-start">
           <button
             type="button"
             onClick={handleBack}
-            className="inline-flex h-10 items-center gap-1 rounded-full border border-border bg-background px-3 text-sm font-semibold text-foreground transition-all hover:border-cta active:scale-95"
+            className="inline-flex items-center gap-1 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             <FiChevronLeft aria-hidden="true" className="h-4.5 w-4.5" />
             <span>Volver</span>

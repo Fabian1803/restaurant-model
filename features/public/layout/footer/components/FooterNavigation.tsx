@@ -37,7 +37,7 @@ export function FooterNavigation() {
             onClick={openCart}
             className="text-left transition-colors hover:text-white"
           >
-            Mi cesta{totalItems > 0 ? ` (${totalItems})` : ""}
+            Mi pedido{totalItems > 0 ? ` (${totalItems})` : ""}
           </button>
         </li>
       </ul>

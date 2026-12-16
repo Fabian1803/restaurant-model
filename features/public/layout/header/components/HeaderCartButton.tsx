@@ -13,8 +13,8 @@ export function HeaderCartButton() {
       onClick={openCart}
       aria-label={
         totalItems > 0
-          ? `Abrir cesta con ${totalItems} platos (${formatPrice(subtotal)})`
-          : "Abrir cesta de pedido"
+          ? `Abrir tu pedido con ${totalItems} platos (${formatPrice(subtotal)})`
+          : "Abrir tu pedido"
       }
       className="group relative flex h-10 shrink-0 items-center gap-2 rounded-full border border-border bg-surface px-3.5 text-sm font-semibold text-foreground shadow-2xs transition-all duration-200 hover:border-cta hover:shadow-sm active:scale-95"
     >
@@ -31,7 +31,7 @@ export function HeaderCartButton() {
       </span>
 
       <span className="hidden text-sm font-semibold sm:inline">
-        {totalItems > 0 ? formatPrice(subtotal) : "Cesta"}
+        {totalItems > 0 ? formatPrice(subtotal) : "Mi pedido"}
       </span>
     </button>
   );

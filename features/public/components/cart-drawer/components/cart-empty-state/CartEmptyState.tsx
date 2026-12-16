@@ -14,7 +14,7 @@ export function CartEmptyState({ onExplore }: CartEmptyStateProps) {
         className="h-9 w-9 text-muted-foreground/50"
       />
       <p className="mt-4 text-base font-semibold text-foreground">
-        No hay nada en tu cesta
+        Aún no tienes platos en tu pedido
       </p>
       <p className="mt-1 text-sm text-muted-foreground">
         Agrega tus platos favoritos para empezar tu pedido.

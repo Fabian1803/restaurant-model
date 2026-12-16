@@ -106,12 +106,12 @@ export function CartDrawer({
               {/* Cabecera limpia en blanco / superficie */}
               <div className="flex items-center justify-between border-b border-border/70 px-6 py-4">
                 <h2 className="font-display text-lg font-extrabold tracking-tight text-foreground">
-                  Tu cesta
+                  Tu pedido
                 </h2>
                 <button
                   type="button"
                   onClick={closeCart}
-                  aria-label="Cerrar cesta"
+                  aria-label="Cerrar pedido"
                   className="p-1.5 text-muted-foreground transition-colors hover:text-foreground"
                 >
                   <FiX className="h-5 w-5" />
