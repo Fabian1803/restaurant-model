@@ -1,9 +1,12 @@
 "use client";
 
+import { STORE_ORDER, STORES_DATA } from "@/data";
 import { useMenuStore } from "@/features/public/store";
 
 export function FooterNavigation() {
-  const { shift, setShift, openCart, totalItems } = useMenuStore();
+  const { shift, toggleShift, openCart, totalItems } = useMenuStore();
+  const nextIndex = (STORE_ORDER.indexOf(shift) + 1) % STORE_ORDER.length;
+  const nextStore = STORES_DATA[STORE_ORDER[nextIndex]];
 
   return (
     <div className="lg:col-span-2">
@@ -25,10 +28,10 @@ export function FooterNavigation() {
         <li>
           <button
             type="button"
-            onClick={() => setShift(shift === "day" ? "night" : "day")}
+            onClick={toggleShift}
             className="text-left transition-colors hover:text-white"
           >
-            {shift === "day" ? "Carta Nocturna" : "Carta Marina"}
+            Ver {nextStore.shortLabel}
           </button>
         </li>
         <li>

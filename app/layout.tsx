@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat, Plus_Jakarta_Sans } from "next/font/google";
+import { DEFAULT_STORE_ID, SITE_CONFIG, STORES_DATA } from "@/data";
 import "@/styles/globals.css";
 
 const montserrat = Montserrat({
@@ -29,27 +30,18 @@ export const viewport: Viewport = {
   ],
 };
 
+const DEFAULT_STORE = STORES_DATA[DEFAULT_STORE_ID];
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Los 7 Machos — Cevichería de Día & Fast Food de Noche | Carta Digital",
-    template: "%s | Los 7 Machos",
+    default: SITE_CONFIG.seo.defaultTitle,
+    template: SITE_CONFIG.seo.titleTemplate,
   },
-  description:
-    "Pide online en Los 7 Machos y una Concha (Cevichería de día) y 7 Machos Fast Food (Burgers y combos de noche). Escoge tus platos y envía tu pedido directo por WhatsApp.",
-  keywords: [
-    "Los 7 Machos",
-    "Los 7 Machos y una Concha",
-    "7 Machos Fast Food",
-    "cevichería",
-    "ceviche peruano",
-    "hamburguesas smash",
-    "comida rápida",
-    "carta digital",
-    "delivery WhatsApp",
-  ],
-  authors: [{ name: "Los 7 Machos" }],
-  creator: "Los 7 Machos",
+  description: SITE_CONFIG.seo.description,
+  keywords: SITE_CONFIG.seo.keywords,
+  authors: [{ name: SITE_CONFIG.groupName }],
+  creator: SITE_CONFIG.groupName,
   alternates: {
     canonical: "/",
   },
@@ -64,33 +56,31 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [{ url: "/images/logos/icon-01.webp", type: "image/webp" }],
-    apple: "/images/logos/icon-01.webp",
+    icon: [{ url: DEFAULT_STORE.logo, type: "image/webp" }],
+    apple: DEFAULT_STORE.logo,
   },
   openGraph: {
     type: "website",
     locale: "es_PE",
     url: "/",
-    siteName: "Los 7 Machos",
-    title: "Los 7 Machos — Cevichería de Día & Fast Food de Noche",
-    description:
-      "Ceviches frescos durante el día y burgers smash, salchipapas y combos por la noche. Arma tu pedido desde nuestra carta digital y envíalo directo por WhatsApp.",
+    siteName: SITE_CONFIG.groupName,
+    title: SITE_CONFIG.seo.ogTitle,
+    description: SITE_CONFIG.seo.ogDescription,
     images: [
       {
-        url: "/images/og-preview.jpg",
+        url: SITE_CONFIG.seo.ogImage,
         width: 1200,
         height: 630,
         type: "image/jpeg",
-        alt: "Los 7 Machos y una Concha — Cevichería peruana y carta digital",
+        alt: SITE_CONFIG.seo.ogImageAlt,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Los 7 Machos — Cevichería de Día & Fast Food de Noche",
-    description:
-      "Pesca fresca del día en nuestra cevichería y antojos nocturnos al fuego. Pide rápido por WhatsApp.",
-    images: ["/images/og-preview.jpg"],
+    title: SITE_CONFIG.seo.ogTitle,
+    description: SITE_CONFIG.seo.twitterDescription,
+    images: [SITE_CONFIG.seo.ogImage],
   },
 };
 
@@ -98,7 +88,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      data-theme="day"
+      data-theme={DEFAULT_STORE_ID}
       suppressHydrationWarning
       className={`${montserrat.variable} ${jakarta.variable} h-full antialiased`}
     >

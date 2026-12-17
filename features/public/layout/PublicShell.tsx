@@ -4,7 +4,6 @@ import { Suspense, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { ShiftFloatingButton } from "@/components/shift-switcher";
 import { WhatsAppFloatingButton } from "@/components/whatsapp-button";
-import { SHIFT_DATA } from "@/features/public/data/menu-data";
 import { MenuStoreProvider } from "@/features/public/context/menu-store";
 import { useMenuStore } from "@/features/public/store";
 import { PublicHeader } from "@/features/public/layout/header";
@@ -21,22 +20,17 @@ function isStandalonePathname(pathname: string): boolean {
 }
 
 function PublicFloatingActions() {
-  const { shift, shiftContent, toggleShift, isCartOpen } = useMenuStore();
+  const { shift, shiftContent, setShift, isCartOpen } = useMenuStore();
 
   if (isCartOpen) return null;
 
   const whatsappHref = buildWhatsAppUrl(
-    `¡Hola ${shiftContent.brandName}! 👋 Quisiera hacer una consulta sobre la carta.`
+    `¡Hola *${shiftContent.brandName}*! 👋 Quisiera hacer una consulta sobre la carta.`
   );
 
   return (
     <>
-      <ShiftFloatingButton
-        shift={shift}
-        dayLogo={SHIFT_DATA.day.logo}
-        nightLogo={SHIFT_DATA.night.logo}
-        onToggle={toggleShift}
-      />
+      <ShiftFloatingButton shift={shift} onSelectShift={setShift} />
       <WhatsAppFloatingButton
         href={whatsappHref}
         label="Pedir o consultar por WhatsApp"

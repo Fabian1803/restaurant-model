@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { FiMenu, FiSearch, FiX } from "react-icons/fi";
-import { useMenuStore } from "@/features/public/context/menu-store";
+import { useMenuStore } from "@/features/public/store";
 import {
   HeaderCartButton,
   HeaderLogo,
@@ -14,7 +14,7 @@ import {
 import { useHeaderScroll } from "./hooks/useHeaderScroll";
 
 export function PublicHeader() {
-  const { shift } = useMenuStore();
+  const { shiftContent } = useMenuStore();
   const isScrolled = useHeaderScroll(12);
   const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -37,9 +37,7 @@ export function PublicHeader() {
         className={`fixed inset-x-0 top-0 z-40 border-b text-foreground transition-all duration-300 ${
           !showSolidBar
             ? "border-transparent bg-transparent shadow-none"
-            : shift === "day"
-              ? "border-[#BEE2F5]/80 bg-[#DCF0FA]/92 shadow-sm backdrop-blur-md"
-              : "border-[#D32F2F]/25 bg-[#220D0E]/92 shadow-sm backdrop-blur-md"
+            : shiftContent.theme.headerScrolledClass
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:gap-5 sm:px-6 lg:px-8">
@@ -60,7 +58,7 @@ export function PublicHeader() {
           {/* Centro en PC: Buscador siempre visible */}
           <HeaderSearch className="hidden max-w-md md:block lg:max-w-lg" />
 
-          {/* Derecha: [Lupa móvil] + [Redes PC] + [Cesta] */}
+          {/* Derecha: [Lupa móvil] + [Redes PC] + [Tu pedido] */}
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <button
               type="button"

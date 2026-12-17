@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { SITE_CONFIG } from "@/data";
 import { SHIFT_DATA } from "@/features/public/data/menu-data";
 import { TicketPage } from "@/features/public/pages/ticket-page";
 import { decodeTicketPayload } from "@/features/public/utils/ticket-codec";
@@ -18,7 +19,7 @@ export async function generateMetadata({
 
   if (!ticket) {
     return {
-      title: "Boleta de pedido · Los 7 Machos",
+      title: `Boleta de pedido · ${SITE_CONFIG.groupName}`,
       description: "Resumen visual de pedido digital.",
     };
   }

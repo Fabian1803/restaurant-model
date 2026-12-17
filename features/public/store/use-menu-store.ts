@@ -2,14 +2,14 @@
 
 import { startTransition } from "react";
 import { create } from "zustand";
-import { SHIFT_DATA } from "@/features/public/data/menu-data";
+import { DEFAULT_STORE_ID, STORE_ORDER, STORES_DATA } from "@/data";
 import type {
   CartItem,
   MenuItem,
   SelectedOptionSummary,
   ShiftContent,
   ShiftMode,
-} from "@/features/public/types/menu";
+} from "@/types";
 
 export interface AddCustomizedItemPayload {
   item: MenuItem;
@@ -48,6 +48,11 @@ function syncDocumentTheme(mode: ShiftMode) {
   }
 }
 
+function getNextStoreId(current: ShiftMode): ShiftMode {
+  const idx = STORE_ORDER.indexOf(current);
+  return STORE_ORDER[(idx + 1) % STORE_ORDER.length];
+}
+
 function buildCartEntryId(
   itemId: string,
   selectedOptions: SelectedOptionSummary[],
@@ -64,15 +69,17 @@ function buildCartEntryId(
 }
 
 export const useMenuStoreRaw = create<MenuStoreState>((set, get) => ({
-  shift: "day",
+  shift: DEFAULT_STORE_ID,
   searchQuery: "",
   selectedCategoryByShift: {
-    day: "all",
-    night: "all",
+    cevicheria: "all",
+    burgers: "all",
+    polleria: "all",
   },
   carts: {
-    day: [],
-    night: [],
+    cevicheria: [],
+    burgers: [],
+    polleria: [],
   },
   isCartOpen: false,
 
@@ -85,7 +92,7 @@ export const useMenuStoreRaw = create<MenuStoreState>((set, get) => ({
   },
 
   toggleShift: () => {
-    const next: ShiftMode = get().shift === "day" ? "night" : "day";
+    const next = getNextStoreId(get().shift);
     syncDocumentTheme(next);
     startTransition(() => {
       set({ shift: next, searchQuery: "" });
@@ -182,7 +189,6 @@ export const useMenuStoreRaw = create<MenuStoreState>((set, get) => ({
   decrementItem: (itemId) =>
     set((state) => {
       const targetCart = state.carts[state.shift];
-      // Busca la última entrada de este plato para restarle 1
       const lastIndex = [...targetCart]
         .reverse()
         .findIndex((entry) => entry.item.id === itemId);
@@ -249,11 +255,11 @@ export const useMenuStoreRaw = create<MenuStoreState>((set, get) => ({
 }));
 
 /**
- * Hook principal del store con selectores derivados (compatible con toda la app).
+ * Hook principal del store con selectores derivados.
  */
 export function useMenuStore() {
   const state = useMenuStoreRaw();
-  const shiftContent: ShiftContent = SHIFT_DATA[state.shift];
+  const shiftContent: ShiftContent = STORES_DATA[state.shift];
   const cartItems = state.carts[state.shift];
   const activeCategory = state.selectedCategoryByShift[state.shift];
 

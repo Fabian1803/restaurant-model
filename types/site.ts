@@ -25,3 +25,32 @@ export interface SiteContactConfig {
   socials: Record<SocialPlatform, SocialChannel>;
   deliveryApps: Record<DeliveryPlatform, DeliveryAppChannel>;
 }
+
+export interface SiteSeoConfig {
+  defaultTitle: string;
+  titleTemplate: string;
+  description: string;
+  ogTitle: string;
+  ogDescription: string;
+  twitterDescription: string;
+  ogImage: string;
+  ogImageAlt: string;
+  keywords: string[];
+}
+
+export interface SiteConfig {
+  /** Nombre general del grupo / demostración */
+  groupName: string;
+  /** Símbolo monetario global */
+  currencySymbol: string;
+  /** Prefijo para códigos de boleta digital */
+  orderCodePrefix: string;
+  /** Aviso legal de demostración mostrado en el footer */
+  demoNotice: string;
+  /** Etiqueta de servicios del footer */
+  footerServicesLabel: string;
+  /** Metadatos globales de SEO y Open Graph */
+  seo: SiteSeoConfig;
+  /** Canales de contacto, redes y apps de delivery */
+  contact: SiteContactConfig;
+}

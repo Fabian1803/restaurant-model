@@ -32,7 +32,8 @@ export function HeaderMobileMenu({ isOpen, onClose }: HeaderMobileMenuProps) {
   const handleSelectCategory = (categoryId: string) => {
     setActiveCategory(categoryId);
     onClose();
-    document.getElementById("carta")?.scrollIntoView({ behavior: "smooth" });
+    const targetId = categoryId === "all" ? "carta" : `cat-${categoryId}`;
+    document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (

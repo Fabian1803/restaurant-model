@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { STORES_DATA } from "@/data";
 import type {
   CartItem,
   OrderCustomerDetails,
@@ -77,7 +78,7 @@ export function useCartCheckout(
         navigator.canShare({ files: [receiptFile] })
       ) {
         await navigator.share({
-          title: "Resumen de pedido · Los 7 Machos",
+          title: `Resumen de pedido · ${STORES_DATA[shift].brandName}`,
           text: message,
           files: [receiptFile],
         });

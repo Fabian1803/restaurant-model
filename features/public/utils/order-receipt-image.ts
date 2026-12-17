@@ -46,12 +46,12 @@ export async function generateOrderReceiptFile(
   const width = 800;
   const padX = 64;
   const contentWidth = width - padX * 2;
-  const isDay = shift === "day";
+  const shiftInfo = SHIFT_DATA[shift];
 
   const colors = {
     bg: "#F8FAFC",
     paper: "#FFFFFF",
-    accentBar: isDay ? "#0B2E4E" : "#D32F2F",
+    accentBar: shiftInfo.theme.accentHex,
     ink: "#0F172A",
     muted: "#64748B",
     border: "#E2E8F0",
@@ -104,7 +104,6 @@ export async function generateOrderReceiptFile(
   ctx.fillRect(cardX, cardY, cardW, 6);
   ctx.restore();
 
-  const shiftInfo = SHIFT_DATA[shift];
   const now = new Date();
   const timeLabel = now.toLocaleTimeString("es-PE", {
     hour: "2-digit",
@@ -281,5 +280,5 @@ export async function generateOrderReceiptFile(
     );
   });
 
-  return new File([blob], "pedido-los-7-machos.png", { type: "image/png" });
+  return new File([blob], `pedido-${shift}.png`, { type: "image/png" });
 }

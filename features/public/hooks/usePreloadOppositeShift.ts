@@ -2,8 +2,8 @@
 
 import { useEffect } from "react";
 import { getImageProps } from "next/image";
-import { SHIFT_DATA } from "@/features/public/data/menu-data";
-import type { ShiftMode } from "@/features/public/types/menu";
+import { STORE_ORDER, STORES_DATA } from "@/data";
+import type { ShiftMode } from "@/types";
 
 const HERO_SIZES = "(max-width: 640px) 440px, (max-width: 1024px) 530px, 620px";
 const CARD_SIZES = "180px";
@@ -46,34 +46,36 @@ function preloadImageTarget({ src, sizes, decode }: PreloadTarget) {
 }
 
 /**
- * Precarga silenciosamente las imágenes del turno opuesto cuando el hilo
- * principal queda ocioso, usando el mismo srcSet/sizes de next/image para que
- * el primer cambio de turno en iOS/WebKit sea instantáneo.
+ * Precarga silenciosamente las imágenes de las demás tiendas cuando el hilo
+ * principal queda ocioso, para que los cambios de rubro en iOS/WebKit sean instantáneos.
  */
 export function usePreloadOppositeShift(activeShift: ShiftMode) {
   useEffect(() => {
-    const opposite: ShiftMode = activeShift === "day" ? "night" : "day";
-    if (preloadedShifts.has(opposite) || shouldSkipPreload()) return;
+    const otherStores = STORE_ORDER.filter(
+      (storeId) => storeId !== activeShift && !preloadedShifts.has(storeId)
+    );
+    if (otherStores.length === 0 || shouldSkipPreload()) return;
 
     const runPreload = () => {
-      if (preloadedShifts.has(opposite)) return;
-      preloadedShifts.add(opposite);
+      const targets: PreloadTarget[] = [];
 
-      const content = SHIFT_DATA[opposite];
-      const targets: PreloadTarget[] = [
-        { src: content.heroImage, sizes: HERO_SIZES, decode: true },
-      ];
+      for (const storeId of otherStores) {
+        if (preloadedShifts.has(storeId)) continue;
+        preloadedShifts.add(storeId);
 
-      const uniqueDishImages = new Set<string>();
-      for (const item of content.items) {
-        if (item.image) uniqueDishImages.add(item.image);
-      }
-      for (const highlight of content.highlights) {
-        if (highlight.image) uniqueDishImages.add(highlight.image);
-      }
+        const content = STORES_DATA[storeId];
+        targets.push({ src: content.heroImage, sizes: HERO_SIZES, decode: true });
 
-      for (const imageSrc of uniqueDishImages) {
-        targets.push({ src: imageSrc, sizes: CARD_SIZES });
+        const uniqueDishImages = new Set<string>();
+        for (const item of content.items) {
+          if (item.image) uniqueDishImages.add(item.image);
+        }
+        for (const highlight of content.highlights) {
+          if (highlight.image) uniqueDishImages.add(highlight.image);
+        }
+        for (const imageSrc of uniqueDishImages) {
+          targets.push({ src: imageSrc, sizes: CARD_SIZES });
+        }
       }
 
       targets.forEach(preloadImageTarget);

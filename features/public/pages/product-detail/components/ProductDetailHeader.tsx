@@ -8,7 +8,7 @@ import { useMenuStore } from "@/features/public/store";
 
 export function ProductDetailHeader() {
   const router = useRouter();
-  const { shift, shiftContent } = useMenuStore();
+  const { shiftContent } = useMenuStore();
 
   const handleBack = () => {
     if (window.history.length > 1) {
@@ -38,18 +38,18 @@ export function ProductDetailHeader() {
           <Image
             src={shiftContent.logo}
             alt={shiftContent.brandName}
-            width={shift === "day" ? 500 : 414}
-            height={shift === "day" ? 281 : 414}
+            width={shiftContent.logoWidth}
+            height={shiftContent.logoHeight}
             priority
             className={
-              shift === "day"
-                ? "h-12 w-auto object-contain"
-                : "h-11 w-auto rounded-full object-contain ring-1 ring-border"
+              shiftContent.theme.logoRounded
+                ? "h-12 w-auto rounded-full object-contain ring-1 ring-border"
+                : "h-12 w-auto object-contain"
             }
           />
         </div>
 
-        {/* Derecha: Cesta */}
+        {/* Derecha: Tu pedido */}
         <div className="flex justify-end">
           <HeaderCartButton />
         </div>

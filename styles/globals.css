@@ -1,58 +1,85 @@
 @import "tailwindcss";
 
-@custom-variant night (&:where([data-theme="night"], [data-theme="night"] *));
+@custom-variant burgers (&:where([data-theme="burgers"], [data-theme="burgers"] *));
+@custom-variant polleria (&:where([data-theme="polleria"], [data-theme="polleria"] *));
 
 /* ==========================================================================
-   Modo Día (Cevichería — Paleta Marina Fresca)
+   Tienda 1: Puerto Limón — Cevichería (Paleta Marina Fresca)
    ========================================================================== */
 :root,
-[data-theme="day"] {
+[data-theme="cevicheria"] {
   color-scheme: light;
 
   /* Fondos y superficies */
-  --background: #EEF7FC;         /* Brisa marina / celeste hielo muy suave */
+  --background: #EEF7FC;         /* Brisa marina / celeste hielo suave */
   --surface: #FFFFFF;            /* Blanco puro (tarjetas) */
 
   /* Identidad y textos */
-  --foreground: #0B2E4E;         /* Azul océano profundo (textos principales) */
-  --primary: #0B2E4E;            /* Azul océano profundo (acento institucional / footer) */
+  --foreground: #0B2E4E;         /* Azul océano profundo */
+  --primary: #0B2E4E;            /* Azul océano profundo (footer) */
   --primary-foreground: #FFFFFF; /* Texto sobre azul océano */
   --secondary: #2596BE;          /* Celeste tiburón (detalles / iconos) */
-  --muted-foreground: #475569;   /* Gris pizarra (descripciones) */
+  --muted-foreground: #475569;   /* Gris pizarra */
   --border: #D5E8F2;             /* Borde celeste sutil */
 
-  /* Acciones y acentos (armonía marina sin rojo) */
-  --cta: #0B2E4E;                /* Azul océano profundo (botones principales) */
-  --cta-hover: #1D82AB;          /* Celeste tiburón profundo (hover botones) */
-  --cta-foreground: #FFFFFF;     /* Texto en botones CTA */
-  --accent: #F59E0B;             /* Amarillo dorado (ofertas / estrellas) */
-  --accent-foreground: #0B2E4E;  /* Texto sobre acentos */
+  /* Acciones y acentos */
+  --cta: #0B2E4E;                /* Azul océano profundo */
+  --cta-hover: #1D82AB;          /* Celeste tiburón profundo */
+  --cta-foreground: #FFFFFF;
+  --accent: #F59E0B;             /* Amarillo limón dorado */
+  --accent-foreground: #0B2E4E;
 }
 
 /* ==========================================================================
-   Modo Noche (Fast Food — Oscuro + Rojo Intenso del Logo)
+   Tienda 2: Fuego Urbano — Burgers & Fast Food (Carbón + Fuego Naranja)
    ========================================================================== */
-[data-theme="night"] {
+[data-theme="burgers"] {
   color-scheme: dark;
 
   /* Fondos y superficies */
-  --background: #111111;         /* Negro carbón */
-  --surface: #1C1C1E;            /* Superficies / tarjetas oscuras */
+  --background: #0F0D0B;         /* Negro carbón espresso cálido */
+  --surface: #1A1614;            /* Superficies / tarjetas oscuras cálidas */
 
   /* Identidad y textos */
-  --foreground: #F9FAFB;         /* Blanco humo (texto principal de alto contraste) */
-  --primary: #121212;            /* Negro intenso (footer / superficies oscuras) */
-  --primary-foreground: #F9FAFB; /* Texto sobre superficies oscuras */
-  --secondary: #27272A;          /* Gris carbón (detalles / etiquetas) */
-  --muted-foreground: #A1A1AA;   /* Gris claro para descripciones sobre fondo oscuro */
-  --border: #27272A;             /* Gris carbón (bordes) */
+  --foreground: #FAF7F2;         /* Blanco hueso de alto contraste */
+  --primary: #14110F;            /* Espresso intenso para footer */
+  --primary-foreground: #FAF7F2;
+  --secondary: #F97316;          /* Naranja brasa vibrante */
+  --muted-foreground: #A8A29E;   /* Gris piedra cálido */
+  --border: #2C2521;             /* Borde espresso sutil */
 
   /* Acciones y acentos */
-  --cta: #D32F2F;                /* Rojo intenso del logo (botones principales) */
-  --cta-hover: #991B1B;          /* Rojo sangre oscuro (hover botones) */
-  --cta-foreground: #FFFFFF;     /* Texto en botones CTA */
-  --accent: #F59E0B;             /* Amarillo cheddar / dorado (ofertas / combos) */
-  --accent-foreground: #121212;  /* Texto sobre acentos */
+  --cta: #EA580C;                /* Naranja fuego intenso */
+  --cta-hover: #DC2626;          /* Rojo llama intenso en hover */
+  --cta-foreground: #FFFFFF;
+  --accent: #FACC15;             /* Cheddar dorado */
+  --accent-foreground: #14110F;
+}
+
+/* ==========================================================================
+   Tienda 3: Brasa Dorada — Pollería & Parrillas (Crema Tostado + Terracota)
+   ========================================================================== */
+[data-theme="polleria"] {
+  color-scheme: light;
+
+  /* Fondos y superficies */
+  --background: #FFF8EE;         /* Crema tostado cálido */
+  --surface: #FFFFFF;            /* Blanco puro (tarjetas) */
+
+  /* Identidad y textos */
+  --foreground: #3B1D0E;         /* Marrón caoba tostado */
+  --primary: #3B1D0E;            /* Marrón brasa para footer */
+  --primary-foreground: #FFFDF9;
+  --secondary: #C2410C;          /* Terracota brasa */
+  --muted-foreground: #785A4A;   /* Marrón suave */
+  --border: #F2DFC4;             /* Borde arena dorado sutil */
+
+  /* Acciones y acentos */
+  --cta: #C2410C;                /* Terracota brasa intenso */
+  --cta-hover: #9A3412;          /* Terracota oscuro en hover */
+  --cta-foreground: #FFFFFF;
+  --accent: #EAB308;             /* Dorado brasa */
+  --accent-foreground: #3B1D0E;
 }
 
 @theme inline {

@@ -1,6 +1,6 @@
 "use client";
 
-import { RESTAURANT_CONFIG } from "@/features/public/data/menu-data";
+import { SITE_CONFIG } from "@/data";
 import {
   FooterBrand,
   FooterContact,
@@ -19,13 +19,11 @@ export function PublicFooter() {
         <FooterContact />
       </div>
 
-      {/* Barra inferior formal */}
+      {/* Barra inferior con aclaración de modelo de demostración */}
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-primary-foreground/55 sm:flex-row sm:px-6 lg:px-8">
-          <p>
-            © 2026 {RESTAURANT_CONFIG.name}. Todos los derechos reservados.
-          </p>
-          <p>Delivery · Para llevar</p>
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-center text-xs text-primary-foreground/65 sm:flex-row sm:px-6 sm:text-left lg:px-8">
+          <p>{SITE_CONFIG.demoNotice}</p>
+          <p className="shrink-0">{SITE_CONFIG.footerServicesLabel}</p>
         </div>
       </div>
     </footer>

@@ -71,13 +71,13 @@ export function TicketPage({ ticket }: { ticket: TicketOrderPayload }) {
                 <Image
                   src={shiftInfo.logo}
                   alt={shiftInfo.brandName}
-                  width={ticket.shift === "day" ? 500 : 414}
-                  height={ticket.shift === "day" ? 281 : 414}
+                  width={shiftInfo.logoWidth}
+                  height={shiftInfo.logoHeight}
                   priority
                   className={
-                    ticket.shift === "day"
-                      ? "h-12 w-auto object-contain"
-                      : "h-12 w-auto rounded-full object-contain ring-1 ring-border"
+                    shiftInfo.theme.logoRounded
+                      ? "h-12 w-auto rounded-full object-contain ring-1 ring-border"
+                      : "h-12 w-auto object-contain"
                   }
                 />
                 <div>

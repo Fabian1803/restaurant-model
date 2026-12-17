@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
-import { SHIFT_DATA } from "@/features/public/data/menu-data";
+import { DEFAULT_STORE_ID, SITE_CONFIG, STORES_DATA } from "@/data";
 import { decodeTicketPayload } from "@/features/public/utils/ticket-codec";
 import { formatPrice } from "@/features/public/utils/whatsapp";
 
@@ -13,12 +13,10 @@ export async function GET(request: NextRequest) {
   const token = request.nextUrl.searchParams.get("d") || "";
   const ticket = token ? decodeTicketPayload(token) : null;
 
-  const isDay = !ticket || ticket.shift === "day";
-  const bg = isDay ? "#0B2E4E" : "#121212";
-  const accent = isDay ? "#2596BE" : "#D32F2F";
-  const brandName = ticket
-    ? SHIFT_DATA[ticket.shift].brandName
-    : "Los 7 Machos";
+  const store = STORES_DATA[ticket?.shift ?? DEFAULT_STORE_ID];
+  const bg = store.theme.ogBgColor;
+  const accent = store.theme.accentHex;
+  const brandName = store.brandName;
 
   const previewItems = ticket ? ticket.items.slice(0, 4) : [];
   const remainingCount = ticket ? Math.max(0, ticket.items.length - 4) : 0;
@@ -56,7 +54,7 @@ export async function GET(request: NextRequest) {
                 textTransform: "uppercase",
               }}
             >
-              {isDay ? "TURNO DÍA · CEVICHERÍA" : "TURNO NOCHE · FAST FOOD"}
+              {store.shortLabel} · {store.brandSubtitle}
             </span>
             <span
               style={{
@@ -82,7 +80,7 @@ export async function GET(request: NextRequest) {
           >
             <span style={{ fontSize: 18, opacity: 0.8 }}>BOLETA DIGITAL</span>
             <span style={{ fontSize: 30, fontWeight: 800, color: "#F59E0B" }}>
-              #{ticket?.code ?? "7M-0001"}
+              #{ticket?.code ?? `${SITE_CONFIG.orderCodePrefix}-0001`}
             </span>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { ALL_MENU_ITEMS } from "@/features/public/data/menu-data";
+import { ALL_MENU_ITEMS, SITE_CONFIG, isValidStoreId } from "@/data";
 import type {
   CartItem,
   DeliveryMethod,
@@ -35,7 +35,7 @@ export interface TicketOrderPayload {
 
 interface CompactTicketPayload {
   id: string;
-  s: ShiftMode;
+  s: ShiftMode | "day" | "night";
   at: string;
   n?: string;
   d: DeliveryMethod;
@@ -133,7 +133,7 @@ function buildOrderCode(total: number, itemCount: number): string {
     .toUpperCase()
     .slice(0, 4)
     .padStart(4, "0");
-  return `7M-${hash}`;
+  return `${SITE_CONFIG.orderCodePrefix}-${hash}`;
 }
 
 export function createTicketPayload(
@@ -241,18 +241,26 @@ export function decodeTicketPayload(token: string): TicketOrderPayload | null {
   try {
     const parsed = JSON.parse(rawJson) as Partial<CompactTicketPayload>;
 
-    if (
-      !parsed ||
-      (parsed.s !== "day" && parsed.s !== "night") ||
-      !Array.isArray(parsed.i) ||
-      typeof parsed.t !== "number"
-    ) {
+    if (!parsed || !Array.isArray(parsed.i) || typeof parsed.t !== "number") {
+      return null;
+    }
+
+    const mappedShift: ShiftMode | null =
+      parsed.s === "day"
+        ? "cevicheria"
+        : parsed.s === "night"
+          ? "burgers"
+          : parsed.s && isValidStoreId(parsed.s)
+            ? parsed.s
+            : null;
+
+    if (!mappedShift) {
       return null;
     }
 
     return {
-      code: parsed.id || "7M-0001",
-      shift: parsed.s,
+      code: parsed.id || `${SITE_CONFIG.orderCodePrefix}-0001`,
+      shift: mappedShift,
       createdAt: parsed.at || "Hoy",
       customerName: parsed.n || "",
       deliveryMethod: parsed.d === "pickup" ? "pickup" : "delivery",

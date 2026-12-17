@@ -26,11 +26,9 @@ export function buildWhatsAppOrderMessage(
   details: OrderCustomerDetails,
   ticketUrl?: string
 ): string {
-  const brandName = SHIFT_DATA[shift].brandName;
-  const shiftTitle =
-    shift === "day"
-      ? "Turno Día · Cevichería"
-      : "Turno Noche · Fast Food";
+  const store = SHIFT_DATA[shift];
+  const brandName = store.brandName;
+  const shiftTitle = `${store.shortLabel} · ${store.brandSubtitle}`;
 
   const lines: string[] = [
     `¡Hola *${brandName}*! 👋`,

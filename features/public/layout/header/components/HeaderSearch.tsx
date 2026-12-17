@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type FormEvent } from "react";
 import { FiSearch, FiX } from "react-icons/fi";
-import { useMenuStore } from "@/features/public/context/menu-store";
+import { useMenuStore } from "@/features/public/store";
 
 interface HeaderSearchProps {
   className?: string;
@@ -15,7 +15,7 @@ export function HeaderSearch({
   autoFocus = false,
   onAfterSubmit,
 }: HeaderSearchProps) {
-  const { shift, searchQuery, setSearchQuery } = useMenuStore();
+  const { shiftContent, searchQuery, setSearchQuery } = useMenuStore();
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -48,11 +48,7 @@ export function HeaderSearch({
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
         aria-label="Buscar platos en la carta"
-        placeholder={
-          shift === "day"
-            ? "Buscar ceviche, jalea, dúo..."
-            : "Buscar burger, salchipapa, combo..."
-        }
+        placeholder={shiftContent.searchPlaceholder}
         className="h-10 w-full rounded-full border border-border bg-surface pr-9 pl-10 text-sm text-foreground shadow-2xs placeholder:text-muted-foreground transition-all focus:border-cta focus:ring-2 focus:ring-cta/15 focus:outline-none"
       />
 

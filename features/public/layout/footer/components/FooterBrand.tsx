@@ -14,7 +14,7 @@ const SOCIAL_ICONS: Record<SocialPlatform, IconType> = {
 };
 
 export function FooterBrand() {
-  const { shift, shiftContent } = useMenuStore();
+  const { shiftContent } = useMenuStore();
 
   return (
     <div className="flex max-w-sm flex-col items-center lg:col-span-4">
@@ -22,25 +22,27 @@ export function FooterBrand() {
       <a
         href="#"
         aria-label={`${shiftContent.brandName} — Ir al inicio`}
-        className="flex justify-center transition-transform duration-200 hover:scale-[1.02]"
+        className={`flex justify-center transition-transform duration-200 hover:scale-[1.02] ${
+          shiftContent.theme.logoRounded
+            ? ""
+            : "rounded-2xl bg-white/95 px-5 py-3 shadow-md"
+        }`}
       >
         <Image
           src={shiftContent.logo}
           alt={shiftContent.brandName}
-          width={shift === "day" ? 500 : 414}
-          height={shift === "day" ? 281 : 414}
+          width={shiftContent.logoWidth}
+          height={shiftContent.logoHeight}
           className={
-            shift === "day"
-              ? "h-28 w-auto object-contain drop-shadow-md"
-              : "h-28 w-auto rounded-full object-contain shadow-lg ring-2 ring-white/15"
+            shiftContent.theme.logoRounded
+              ? "h-28 w-auto rounded-full object-contain shadow-lg ring-2 ring-white/15"
+              : "h-22 w-auto object-contain"
           }
         />
       </a>
 
       <p className="mt-4 w-full text-justify text-sm leading-relaxed text-primary-foreground/75">
-        {shift === "day"
-          ? "Cevichería y barra marina con pesca fresca preparada al momento, manteniendo el sabor auténtico de nuestra cocina. Por la tarde y noche, te esperamos también con nuestra carta de comida rápida."
-          : "Hamburguesas smash, alitas y combos preparados al fuego y al instante con ingredientes frescos. Durante el día, disfruta también nuestra propuesta marina de cevichería."}
+        {shiftContent.footerDescription}
       </p>
 
       {/* Redes sociales sobrias */}

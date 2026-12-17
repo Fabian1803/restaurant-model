@@ -1,17 +1,16 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { SHIFT_DATA } from "@/features/public/data/menu-data";
+import { DEFAULT_STORE_ID, STORES_DATA } from "@/data";
 import { usePreloadOppositeShift } from "@/features/public/hooks";
 import { useMenuStore, useMenuStoreRaw } from "@/features/public/store";
-import type { ShiftMode } from "@/features/public/types/menu";
+import type { ShiftMode } from "@/types";
 
 export { useMenuStore, useMenuStoreRaw };
 
 function updateBrowserFavicon(iconHref: string, shift: ShiftMode) {
   const versionedHref = `${iconHref}?v=${shift}`;
 
-  // Actualiza los <link> de ícono renderizados por SSR sin eliminarlos (compatible con React 19)
   const existingIcons = document.querySelectorAll<HTMLLinkElement>(
     "link[rel~='icon'], link[rel='apple-touch-icon']"
   );
@@ -22,8 +21,6 @@ function updateBrowserFavicon(iconHref: string, shift: ShiftMode) {
     }
   });
 
-  // Reemplaza e inserta un nodo <link rel="icon"> nuevo al final de <head>
-  // para forzar el repintado inmediato de la pestaña en Chrome, Safari y Firefox
   document
     .querySelectorAll("link[data-dynamic-favicon='true']")
     .forEach((el) => el.remove());
@@ -38,11 +35,11 @@ function updateBrowserFavicon(iconHref: string, shift: ShiftMode) {
 
 export function MenuStoreProvider({ children }: { children: ReactNode }) {
   const shift = useMenuStoreRaw((state) => state.shift);
-  const lastFaviconShiftRef = useRef<ShiftMode>("day");
+  const lastFaviconShiftRef = useRef<ShiftMode>(DEFAULT_STORE_ID);
   usePreloadOppositeShift(shift);
 
   useEffect(() => {
-    const currentShift = SHIFT_DATA[shift];
+    const currentShift = STORES_DATA[shift];
     document.documentElement.setAttribute("data-theme", shift);
 
     if (lastFaviconShiftRef.current !== shift) {
@@ -50,9 +47,8 @@ export function MenuStoreProvider({ children }: { children: ReactNode }) {
       lastFaviconShiftRef.current = shift;
     }
 
-    // En la página principal sincroniza también el título de la pestaña con la marca activa
     if (window.location.pathname === "/") {
-      document.title = `${currentShift.brandName} — Carta Digital`;
+      document.title = `${currentShift.brandName} — ${currentShift.shortLabel} · Carta Digital`;
     }
   }, [shift]);
 

@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { FiX } from "react-icons/fi";
-import type { ShiftMode } from "@/features/public/types/menu";
+import { STORES_DATA } from "@/data";
+import type { ShiftMode } from "@/types";
 
 interface MobileMenuHeaderProps {
   shift: ShiftMode;
@@ -17,17 +18,19 @@ export function MobileMenuHeader({
   brandName,
   onClose,
 }: MobileMenuHeaderProps) {
+  const store = STORES_DATA[shift];
+
   return (
     <div className="flex items-center justify-between border-b border-border/70 px-5 py-4">
       <Image
         src={logo}
         alt={brandName}
-        width={shift === "day" ? 500 : 414}
-        height={shift === "day" ? 281 : 414}
+        width={store.logoWidth}
+        height={store.logoHeight}
         className={
-          shift === "day"
-            ? "h-12 w-auto object-contain"
-            : "h-11 w-auto rounded-full object-contain ring-1 ring-border"
+          store.theme.logoRounded
+            ? "h-12 w-auto rounded-full object-contain ring-1 ring-border"
+            : "h-12 w-auto object-contain"
         }
       />
       <button
