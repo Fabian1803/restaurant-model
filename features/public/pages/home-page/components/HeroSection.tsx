@@ -32,8 +32,9 @@ export function HeroSection() {
         <div key={`hero-copy-${shift}`} className="lg:col-span-6">
           <P
             immediate
-            delay={0.04}
-            duration={0.35}
+            delay={0.05}
+            duration={0.55}
+            distance={20}
             className="text-xs font-semibold tracking-widest text-muted-foreground uppercase"
           >
             {shiftContent.brandSubtitle} · {shiftContent.scheduleLabel}
@@ -41,8 +42,9 @@ export function HeroSection() {
 
           <H1
             immediate
-            delay={0.08}
-            duration={0.45}
+            delay={0.12}
+            duration={0.75}
+            distance={32}
             className="mt-3 font-display text-4xl font-extrabold leading-[1.08] tracking-tight whitespace-pre-line text-foreground sm:text-5xl lg:text-[3.4rem]"
           >
             {shiftContent.heroTitle}{" "}
@@ -53,8 +55,9 @@ export function HeroSection() {
 
           <P
             immediate
-            delay={0.14}
-            duration={0.4}
+            delay={0.22}
+            duration={0.7}
+            distance={26}
             className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground"
           >
             {shiftContent.heroDescription}
@@ -63,8 +66,9 @@ export function HeroSection() {
           {/* Acción principal + enlace minimalista a la promo */}
           <Div
             immediate
-            delay={0.2}
-            duration={0.4}
+            delay={0.32}
+            duration={0.65}
+            distance={24}
             className="mt-8 flex flex-wrap items-center gap-6"
           >
             <a
@@ -95,8 +99,8 @@ export function HeroSection() {
           key={`hero-plate-${shift}`}
           immediate
           preset="scale"
-          delay={0.04}
-          duration={0.35}
+          delay={0.12}
+          duration={0.85}
           className="relative flex items-center justify-center lg:col-span-6 lg:justify-end"
         >
           <div

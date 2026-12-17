@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { Div } from "@/components/motion";
 import { MenuCard } from "@/features/public/components/menu-card/MenuCard";
 import type { MenuItem } from "@/types";
 
@@ -37,7 +38,7 @@ export function CategoryCarouselRow({
   };
 
   return (
-    <div id={id} className="scroll-mt-24 space-y-4">
+    <Div id={id} preset="fade-up" distance={30} duration={0.68} className="scroll-mt-24 space-y-4">
       {/* Encabezado: Título + línea divisoria + controles discretos */}
       <div className="flex items-center gap-4">
         <h3 className="shrink-0 font-display text-lg font-extrabold tracking-tight text-foreground sm:text-xl">
@@ -71,9 +72,14 @@ export function CategoryCarouselRow({
         ref={scrollerRef}
         className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {items.map((item) => (
-          <div
+        {items.map((item, index) => (
+          <Div
             key={`${title}-${item.id}`}
+            preset="fade-up"
+            distance={24}
+            duration={0.6}
+            delay={Math.min(index * 0.08, 0.28)}
+            amount={0.05}
             className="w-[310px] shrink-0 snap-start sm:w-[360px]"
           >
             <MenuCard
@@ -82,9 +88,9 @@ export function CategoryCarouselRow({
               onAdd={onAdd}
               onDecrement={onDecrement}
             />
-          </div>
+          </Div>
         ))}
       </div>
-    </div>
+    </Div>
   );
 }

@@ -18,8 +18,9 @@ export function PromoBannerSection() {
           <Div
             key={highlight.id}
             preset="fade-up"
-            delay={index * 0.06}
-            duration={0.4}
+            distance={32}
+            delay={index * 0.1}
+            duration={0.65}
           >
             <Link
               href={`/plato/${highlight.slug}`}

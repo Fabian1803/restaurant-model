@@ -13,15 +13,15 @@ export interface EntranceMotionProps {
   preset?: MotionPreset;
   /** Retraso en segundos (ideal para escalonar elementos) */
   delay?: number;
-  /** Duración en segundos (por defecto: 0.45) */
+  /** Duración en segundos (por defecto: 0.7) */
   duration?: number;
-  /** Distancia de desplazamiento en px para presets direccionales (por defecto: 18) */
+  /** Distancia de desplazamiento en px para presets direccionales (por defecto: 32) */
   distance?: number;
   /** Si es true, anima inmediatamente al montar en lugar de esperar al scroll */
   immediate?: boolean;
   /** Si es true, solo anima la primera vez que entra en pantalla (por defecto: true) */
   once?: boolean;
-  /** Porcentaje visible requerido para disparar whileInView (por defecto: 0.12) */
+  /** Porcentaje visible requerido para disparar whileInView (por defecto: 0.18) */
   amount?: number | "some" | "all";
 }
 
@@ -56,8 +56,8 @@ export function getPresetStates(
       };
     case "scale":
       return {
-        initial: { opacity: 0, scale: 0.94 },
-        visible: { opacity: 1, scale: 1 },
+        initial: { opacity: 0, scale: 0.9, y: 14 },
+        visible: { opacity: 1, scale: 1, y: 0 },
       };
     case "fade":
     default:

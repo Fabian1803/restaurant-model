@@ -44,7 +44,7 @@ export function HowItWorksSection() {
             viewBox="0 0 1000 120"
             fill="none"
             preserveAspectRatio="none"
-            className="pointer-events-none absolute top-4 left-0 hidden h-28 w-full text-secondary/45 night:text-cta/55 md:block"
+            className="pointer-events-none absolute top-4 left-0 hidden h-28 w-full text-secondary/45 burgers:text-cta/55 polleria:text-cta/55 md:block"
           >
             <path
               d="M 166 64 C 285 6, 385 6, 500 64 C 615 122, 715 122, 834 64"
@@ -60,7 +60,7 @@ export function HowItWorksSection() {
           {/* Línea vertical punteada conectando las imágenes en móvil */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-10 bottom-10 left-10 border-l-2 border-dashed border-secondary/45 night:border-cta/55 md:hidden"
+            className="pointer-events-none absolute top-10 bottom-10 left-10 border-l-2 border-dashed border-secondary/45 burgers:border-cta/55 polleria:border-cta/55 md:hidden"
           />
 
           <div className="relative z-10 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-8">
@@ -68,8 +68,9 @@ export function HowItWorksSection() {
               <Div
                 key={number}
                 preset="fade-up"
-                delay={index * 0.12}
-                duration={0.45}
+                distance={34}
+                delay={index * 0.16}
+                duration={0.75}
                 className="group relative flex items-center gap-4 text-left md:flex-col md:items-center md:gap-0 md:text-center"
               >
                 {/* Imagen a la izquierda en móvil / arriba en escritorio */}
